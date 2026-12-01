@@ -3,7 +3,8 @@ Usage (from repo root):  python3 pipeline/make_short.py
 Outputs: shorts/sNN.mp4 and shorts/sNN.json (title, description, concept)
 If a rendered Short exists that is not in shorts/posted.json, it is reused (prints READY at once).
 Rendering takes ~30-45 min on 2 CPUs; run it in the background and poll.
-Concepts (picked so that none of the last 6 Shorts' concepts repeats (= the last 2 days); force one with CONCEPT=...):
+Selection (01/12): 2 of 3 Shorts = a winner format (perf.json) with a new POV, the 3rd explores (not in the last 6).
+Force with CONCEPT=, POV=, SLOT=winner|explore; DRYRUN=1 only prints the choice. Concepts:
   fit     sliced wooden sphere / slotted block, "Angle X°" (3 clips)
   soft    0% / 50% / 100% SOFT ball on a gold obstacle (3 clips)
   nest    hollow squares / hexagons / circles dropping into each other, tops flush
@@ -42,6 +43,20 @@ if not os.environ.get("IDX"):
 idx = int(os.environ.get("IDX", len(existing) + 1))
 name = "s%02d" % idx
 rng = random.Random(idx * 7919)
+# 01/12: first-frame hooks / titles that announce the new point of view
+POV_HOOKS = {"follow": ["POV: you are the ball", "Ride it down..."], "top": ["From above...", "Top view"],
+             "low": ["From down here...", "Watch closely..."]}
+POV_TITLES = {
+    ("xylo", "follow"): ["POV: you are the ball 🎵😳 #satisfying #asmr #shorts", "Riding down a xylophone 🎶🎢 #satisfying #shorts"],
+    ("xylo", "top"): ["Xylophone stairs from above 🎶👀 #satisfying #asmr #shorts"],
+    ("xylo", "multi"): ["Every note from every angle 🎵🎥 #satisfying #asmr #shorts"],
+    ("fit", "top"): ["From above it looks impossible 🎯😳 #satisfying #shorts", "Top view: will it fit? 👀🪵 #satisfying #shorts"],
+    ("fit", "low"): ["Watch the slots from down here 😳🪵 #satisfying #shorts"],
+    ("tetris", "front"): ["Real-life Tetris, zero gaps 🧩😳 #satisfying #shorts"],
+    ("tetris", "multi2"): ["Up close it's even better 🧩🤯 #satisfying #shorts"],
+    ("galton", "multi"): ["Zoom in on the chaos… 🤯📈 #satisfying #physics #shorts"],
+    ("galton", "tilt"): ["150 balls, zero plan… perfect curve 🤯 #satisfying #shorts"],
+}
 # 26/11 retention: the first frame carries a question / challenge (hits: "So close at 5°…", "Every bounce is a note",
 # "Pure chaos becomes a perfect curve", "Every dice lands on SIX"); plain descriptions got swiped away. No emoji (font).
 HOOKS = {
@@ -80,15 +95,40 @@ def perf_factors():
     return {c: max(0.5, min(2.5, math.exp(0.6 * (sum(xs) / len(xs) - mean)))) for c, xs in by.items()}
 
 
-hist = []
-for j in sorted(glob.glob(os.path.join(ROOT, "shorts", "s*.json")), key=lambda q: int(os.path.basename(q)[1:-5]))[-6:]:
+allhist = []   # [(concept, pov)] oldest -> newest, excluding the Short being (re)rendered
+for j in sorted(glob.glob(os.path.join(ROOT, "shorts", "s*.json")), key=lambda q: int(os.path.basename(q)[1:-5])):
+    if os.path.basename(j) == name + ".json":
+        continue
     try:
-        hist.append(json.load(open(j)).get("concept"))
+        d = json.load(open(j)); allhist.append((d.get("concept"), d.get("pov")))
     except Exception:
         pass
+hist = [c for c, _ in allhist[-6:]]
+
+# 01/12 (user: "appuie-toi sur ce qui fait le plus de vues… continue à diversifier, différents pov"):
+# WINNERS = formats whose geometric-mean views are clearly above the channel (perf factor >= 1.3: fit, tetris, xylo,
+# galton on 01/12). Two Shorts out of three (idx % 3 != 2) are a winner format seen from a NEW point of view / variant
+# (a winner may come back after 4 Shorts); the third (idx % 3 == 2) explores another concept (old rule: not in the
+# last 6, least used first). POV_OPTIONS rotate per concept so the same format never looks the same twice in a row.
+POV_OPTIONS = {"fit": ["classic", "top", "low"], "tetris": ["multi", "front", "multi2"],
+               "xylo": ["front", "follow", "multi", "top"], "galton": ["front", "multi", "tilt"]}
+perf = perf_factors()
+WINNERS = [c for c in sorted(perf, key=lambda c: -perf[c]) if perf[c] >= 1.3 and c in ALL][:5] or ["fit", "tetris", "xylo", "galton"]
+slot_kind = os.environ.get("SLOT") or ("explore" if idx % 3 == 2 else "winner")
 concept = os.environ.get("CONCEPT")
+if not concept and slot_kind == "winner":
+    recent4 = [c for c, _ in allhist[-4:]]
+    cands = [c for c in WINNERS if c not in recent4]
+    if cands:
+        last_seen = {c: max([i for i, (cc, _) in enumerate(allhist) if cc == c] or [-1]) for c in cands}
+        # the format seen longest ago first, weighted by how well it performs
+        concept = rng.choices(cands, weights=[perf.get(c, 1.0) * (2.0 if last_seen[c] == min(last_seen.values()) else 1.0)
+                                              for c in cands])[0]
+        print("winner slot", {c: round(perf.get(c, 1.0), 2) for c in cands}, flush=True)
 if not concept:
-    cands = [c for c in ALL if c not in hist] or ALL
+    # "soft" keeps its old pale look (rejected 30/11) -> only when forced with CONCEPT=soft
+    pool = [c for c in ALL if c != "soft"]
+    cands = [c for c in pool if c not in hist and (slot_kind != "explore" or c not in WINNERS)] or [c for c in pool if c not in hist] or pool
     # prefer the concepts used least often overall (user request), then weighted random among them
     uses = {c: 0 for c in ALL}
     for j in glob.glob(os.path.join(ROOT, "shorts", "s*.json")):
@@ -101,10 +141,25 @@ if not concept:
     # concept actually did on the channel (shorts/perf.json: geometric-mean views vs channel), so winners come back
     # more often while never-used / rarely-used concepts still go first.
     cands = [c for c in cands if uses[c] <= low + 1]
-    perf = perf_factors()
     concept = rng.choices(cands, weights=[WEIGHTS[c] * perf.get(c, 1.0) * (1.6 if uses[c] == low else 1.0) for c in cands])[0]
     print("weights", {c: round(WEIGHTS[c] * perf.get(c, 1.0) * (1.6 if uses[c] == low else 1.0), 2) for c in cands}, flush=True)
-print("concept", concept, "history", hist, flush=True)
+pov = os.environ.get("POV")
+if not pov and concept in POV_OPTIONS:
+    used = [p for c, p in allhist if c == concept]
+    opts = POV_OPTIONS[concept]
+    last = used[-1] if used else None
+    if last is None and used:
+        last = opts[0]                      # Shorts made before 01/12 all used the first (original) view
+    # never the same POV as last time for this concept; prefer the POV used least for it
+    cnt = {o: sum(1 for p in used if (p or opts[0]) == o) for o in opts}
+    choices = [o for o in opts if o != last] or opts
+    m = min(cnt[o] for o in choices)
+    pov = rng.choice([o for o in choices if cnt[o] == m])
+if pov:
+    os.environ["POV"] = pov                 # read by c_*.py / scene.py (inherited by the render subprocesses)
+print("concept", concept, "pov", pov, "slot", slot_kind, "history", hist, flush=True)
+if os.environ.get("DRYRUN"):
+    sys.exit(0)
 
 if concept == "fit":
     pal = ["oak", "walnut", "maple", "cherry"][idx % 4]
@@ -147,6 +202,8 @@ else:
     subprocess.run(["python3", f"c_{concept}.py", sd, str(seed), os.environ.get("RES", "0.4"), os.environ.get("SAMPLES", "10")], check=True)
     meta = json.load(open(os.path.join(sd, "events.json")))["meta"]
     hook = rng.choice(HOOKS[concept]) if concept in HOOKS else ""
+    if pov in POV_HOOKS and rng.random() < 0.7:
+        hook = rng.choice(POV_HOOKS[pov])
     subprocess.run(["python3", "compose_generic.py", sd] + ([hook] if hook else []), check=True)
     if concept == "nest":
         what = {4: "Squares", 6: "Hexagons", 64: "Circles"}[meta["shape"]]
@@ -250,6 +307,8 @@ TITLE_HOOKS = {
 }
 if concept in TITLE_HOOKS and rng.random() < 0.65:
     title = rng.choice(TITLE_HOOKS[concept])
+if (concept, pov) in POV_TITLES and rng.random() < 0.6:
+    title = rng.choice(POV_TITLES[(concept, pov)])
 # never reuse a title (user feedback 17/11): fall back to generic variants if the picked one already exists
 prev_titles = set()
 for j in glob.glob(os.path.join(ROOT, "shorts", "s*.json")):
@@ -267,6 +326,8 @@ if title in prev_titles:
             break
 desc += "Subscribe to @SatisFit3D for more satisfying 3D simulations!\n#satisfying #oddlysatisfying #3danimation #physics #asmr #shorts"
 shutil.copy(os.path.join(sd, "final.mp4"), os.path.join(ROOT, "shorts", name + ".mp4"))
+if pov:
+    meta["pov"] = pov
 json.dump(dict(name=name, concept=concept, title=title, description=desc, **meta),
           open(os.path.join(ROOT, "shorts", name + ".json"), "w"), ensure_ascii=False, indent=1)
 print("READY", name, title)

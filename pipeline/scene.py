@@ -300,6 +300,13 @@ cam.location = (4.6, -6.4, 10.2)
 tgt = Vector((0, 0, 3.2))
 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam_d.dof.use_dof = False
+# POV (01/12, "différents pov"): classic = original high 3/4 (38k / 35k views); top = looking straight down the slots
+# (the slices line up with the slots from above); low = closer, lower 3/4 (still sees into the slots)
+POV = os.environ.get("POV", "classic")
+if POV in ("top", "low"):
+    cam.location, tgt, cam_d.lens = {"top": ((0.7, -2.1, 13.5), Vector((0, 0, 2.4)), 40),
+                                     "low": ((3.4, -5.4, 7.4), Vector((0, 0, 2.5)), 38)}[POV]
+    cam.rotation_euler = (tgt - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
 
 # ---------------- render settings ----------------
 r = scn.render

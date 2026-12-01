@@ -226,16 +226,25 @@ print("tetris", COLS, "x", ROWS, NP, "pieces", "".join(p[0] for p in seq), "nfra
 zc = Z0 + BH / 2
 side = random.choice([1, -1])
 s1 = int(nfill * 0.30); s2 = int(nfill * 0.62); s3 = nfill + 2
-shots = [(1, (2.1 * side, -4.7, zc + 2.0), (0, 0, zc + 0.3), 40),
-         (s1, (0.9 * side, -2.4, Z0 + 0.35), (0, 0, Z0 + BH * 0.55), 30),
-         (s2, (-0.6 * side, -3.6, top + 2.6), (0, 0, zc), 34),
-         (s3, (0.0, -5.3, zc + 0.5), (0, 0, zc + 0.12), 44)]
+# POV (01/12, "différents pov"): multi = the original winning cut list; multi2 = same angles in another order
+# (high view first, then low close-up, wide, front); front = one straight-on "game screen" camera with a slow push-in
+POV = os.environ.get("POV", "multi")
+SH = {"wide": ((2.1 * side, -4.7, zc + 2.0), (0, 0, zc + 0.3), 40),
+      "low": ((0.9 * side, -2.4, Z0 + 0.35), (0, 0, Z0 + BH * 0.55), 30),
+      "high": ((-0.6 * side, -3.6, top + 2.6), (0, 0, zc), 34),
+      "front": ((0.0, -5.3, zc + 0.5), (0, 0, zc + 0.12), 44)}
+if POV == "front":
+    shots = [(1, (0.0, -6.4, zc + 0.25), (0, 0, zc + 0.05), 50)]
+elif POV == "multi2":
+    shots = [(1,) + SH["high"], (s1,) + SH["low"], (s2,) + SH["wide"], (s3,) + SH["front"]]
+else:
+    shots = [(1,) + SH["wide"], (s1,) + SH["low"], (s2,) + SH["high"], (s3,) + SH["front"]]
 # wider boards (8 columns): pull every camera back so the frame + posts stay inside the portrait frame
 K = max(1.0, (BW + 0.75) / 2.4)
 shots = [(f, tuple(t[i] + (l[i] - t[i]) * K for i in range(3)), t, ln) for f, l, t, ln in shots]
 multi_camera(shots)
-for f in (s1, s2, s3):
+for f, *_ in shots[1:]:
     events.append([f, "whoosh_short", 0.3])
 caption = random.choice(["Perfect fit?", "Not a single gap", "Wait for the last piece", "Oddly perfect"])
 finish(out, events, nframes, res, spp, static_until=LEAD,
-       meta={"concept": "tetris", "cols": COLS, "rows": ROWS, "n": NP, "bg": BG, "frame": style, "caption": caption})
+       meta={"concept": "tetris", "cols": COLS, "rows": ROWS, "n": NP, "bg": BG, "frame": style, "pov": POV, "caption": caption})

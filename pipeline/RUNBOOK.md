@@ -4,7 +4,14 @@ Channel: **SatisFit 3D** (@SatisFit3D), YouTube Studio channel id `UCFs5CBPK9Xgr
 signed in inside the Claude desktop app's built-in browser (account of the channel owner).
 
 ## Concepts
-`make_short.py` picks a concept that none of the last 6 Shorts (2 days) used — every Short of a day must be a different concept and scene (force with `CONCEPT=`):
+Selection (since 01/12, see feedback below): **2 Shorts out of 3 are a "winner" format** (`idx % 3 != 2`: concepts whose
+geometric-mean views are ≥ 1.3× the channel in `shorts/perf.json` — fit, tetris, xylo, galton on 01/12 — and not used in
+the last 4 Shorts), each time seen from a **new point of view** (`POV_OPTIONS`, never the same POV as that concept's
+previous Short); **the 3rd Short (`idx % 3 == 2`) explores** another concept (not in the last 6, least used first). The 3
+Shorts of a day are still 3 different concepts. Check the `concept … pov … slot …` line in run.log; force with `CONCEPT=` /
+`POV=` / `SLOT=winner|explore`; `DRYRUN=1` prints the choice without rendering. `soft` (old pale look) is only used when forced.
+POVs: fit `classic|top|low`, tetris `multi|front|multi2`, xylo `front|follow|multi|top` (follow = "POV: you are the ball"
+ride-down camera), galton `front|multi|tilt` (all checked on 01/12 previews). Concepts:
 fit, soft (3-clip "Angle" / "% SOFT" formats) and single-clip scenes `c_nest.py`, `c_dice.py`,
 `c_shapes.py`, `c_domino.py`, `c_cloth.py`, `c_galton.py`, `c_pendulum.py` (rainbow pendulum wave, marimba note per swing),
 `c_sort.py` (ball-sort puzzle in glass tubes; added 20/11 for more variety), `c_xylo.py` (rainbow xylophone staircase, balls bounce down playing notes; added 21/11),
@@ -16,6 +23,11 @@ composited by `compose_generic.py` with SFX synced to `events.json`). Quick prev
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality.
 
 ## User feedback (keep applying every day)
+- 01/12: "on peut faire mieux, continue de diversifier, appuie-toi sur ce qui fait le plus de vues sur la chaîne, des
+  différents pov, en bref améliorer". Data (01/12): fit 38k / 35k, tetris 33k / 29k, xylo 30k / 28k, galton 27k; ring 9.6k;
+  everything else 0.3–4k. → winner formats get 2 of 3 daily slots, always with a new POV / variant (see Concepts), the 3rd
+  slot keeps exploring. Next steps proposed to the user: new formats built from the winners' recipe (a clear challenge +
+  a note on every hit + a perfect ending), POV variants for more concepts, series titles.
 - 26/11: "continue d'améliorer, de varier, faire des trucs qui motivent à rester dessus car ça interpelle et apaise le
   cerveau… on fait des vues mais pas assez". Studio data (26/11) — views / % "Ont continué de regarder" (vs swiped):
   fit "So close at 5°…" 38k / 69 %, xylo "Every bounce is a note" 27k / 56 %, galton "Pure chaos becomes a perfect curve"

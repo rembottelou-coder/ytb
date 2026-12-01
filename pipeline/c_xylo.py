@@ -156,9 +156,53 @@ events.append([last_ball_land + 4, "sparkle", 0.8])
 events.append([LEAD, "whoosh_short", 0.45])
 
 midz = TOPZ / 2 + 0.25
-camera((0.9, -4.8, midz + 1.9), (0, 0.15, midz - 0.3), lens=float(os.environ.get("LENS", 33)))
+WIDE = ((0.9, -4.8, midz + 1.9), (0, 0.15, midz - 0.3), float(os.environ.get("LENS", 33)))
+# POV (01/12, user: "différents pov"): front = original wide view (29k / 27k views); multi = wide -> low close-up on
+# the lower bars -> high view down the staircase -> wide; follow = "POV: you are the ball" camera riding down with the
+# first ball, cut to wide for the final chord; top = high view looking down the staircase
+POV = os.environ.get("POV", "front")
+HIGH = ((0.6, -2.7, TOPZ + 2.0), (0, 0.1, midz + 0.15), 30)
+if POV == "multi":
+    scn.render.use_motion_blur = False
+    c1 = LEAD + f_first + HOP * 2; c2 = LEAD + f_first + HOP * (NB - 1); c3 = last_ball_land - 6
+    shots = [(1,) + WIDE,
+             (c1, (-0.75, -2.3, 0.55), (0, 0.1, bar_z[NB - 2] + 0.15), 28),
+             (c2,) + HIGH,
+             (c3,) + WIDE]
+    multi_camera(shots)
+    for fc, *_ in shots[1:]:
+        events.append([fc, "whoosh_short", 0.25])
+elif POV == "follow":
+    scn.render.use_motion_blur = False
+    from mathutils import Vector
+    land0 = LEAD + f_first + (NB - 1) * HOP + int(HOP * 1.6)
+    cut = last_ball_land - 8
+    cd = bpy.data.cameras.new("follow"); cd.lens = 30
+    fc_ob = link(bpy.data.objects.new("follow", cd))
+    zs = None
+    for fr in range(1, cut + 1):
+        scn.frame_set(fr)
+        p = balls[0].matrix_world.translation
+        z = min(bar_z[0] + R, p.z) if fr >= LEAD else bar_z[0] + R
+        zs = z if zs is None else zs + (z - zs) * 0.22        # smoothed ride, no jitter
+        x = 0.35 * (p.x if fr >= LEAD else bar_x[0])
+        fc_ob.location = (x + 0.45, -2.5, zs + 0.55)
+        fc_ob.rotation_euler = (Vector((x * 0.6, 0.1, zs - 0.12)) - Vector(fc_ob.location)).to_track_quat("-Z", "Y").to_euler()
+        fc_ob.keyframe_insert("location", frame=fr); fc_ob.keyframe_insert("rotation_euler", frame=fr)
+    scn.frame_set(1)
+    wd = bpy.data.cameras.new("wide"); wd.lens = WIDE[2]
+    w_ob = link(bpy.data.objects.new("wide", wd)); w_ob.location = WIDE[0]
+    w_ob.rotation_euler = (Vector(WIDE[1]) - Vector(WIDE[0])).to_track_quat("-Z", "Y").to_euler()
+    scn.timeline_markers.new("ride", frame=1).camera = fc_ob
+    scn.timeline_markers.new("wide", frame=cut).camera = w_ob
+    scn.camera = fc_ob
+    events.append([cut, "whoosh_short", 0.3])
+elif POV == "top":
+    camera(*HIGH[:2], lens=HIGH[2])
+else:
+    camera(*WIDE[:2], lens=WIDE[2])
 caption = random.choice(["Listen to the melody...", "Every bar plays a note", "Wait for the last ball",
                          "Xylophone stairs"])
 finish(out, events, nframes, res, spp, static_until=LEAD,
        meta={"concept": "xylo", "bars": NB, "balls": NBALL, "hop": HOP, "barmat": BARMAT, "bg": BG,
-             "caption": caption, "root": 261.63})
+             "caption": caption, "root": 261.63, "pov": POV})

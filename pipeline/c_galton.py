@@ -102,7 +102,22 @@ for i in range(NB):
 events.append([f + 8, "chord", 1.0])
 print("bins", counts)
 
-camera((0.0, -8.6, 2.3), (0, 0, 2.2), lens=50)
+# POV (01/12): front = original (27k views); multi = close on the pipe/pegs cascade -> low close-up on the bins
+# filling -> wide reveal of the curve; tilt = static 3/4 view with depth
+POV = os.environ.get("POV", "front")
+if POV == "multi":
+    scn.render.use_motion_blur = False
+    c1 = LEAD + 55; c2 = LEAD + NB * REL + 10
+    shots = [(1, (0.55, -3.4, TOP + 0.15), (0, 0, TOP - 0.55), 38),
+             (c1, (1.1, -3.6, 0.55), (0, 0, 0.75), 34),
+             (c2, (0.0, -8.6, 2.3), (0, 0, 2.2), 50)]
+    multi_camera(shots)
+    for fc, *_ in shots[1:]:
+        events.append([fc, "whoosh_short", 0.3])
+elif POV == "tilt":
+    camera((3.3, -7.9, 1.2), (0, 0, 2.15), lens=50)
+else:
+    camera((0.0, -8.6, 2.3), (0, 0, 2.2), lens=50)
 caption = random.choice(["The bell curve machine", "Wait for the curve", "Satisfying physics", ""])
 finish(out, events, nframes, res, spp, static_until=LEAD,
-       meta={"concept": "galton", "bg": BG, "balls": NB, "caption": caption, "bins": counts})
+       meta={"concept": "galton", "bg": BG, "balls": NB, "caption": caption, "bins": counts, "pov": POV})
