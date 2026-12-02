@@ -1,68 +1,68 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "note": "views = Studio Shorts list; stayed = % 'Ont continué de regarder' (vs swiped) in video analytics",
  "shorts": {
   "s29": {
    "concept": "dice",
-   "views": 1911,
+   "views": 1912,
    "stayed": 21.4
   },
   "s28": {
    "concept": "funnel",
-   "views": 1896,
+   "views": 1899,
    "stayed": 40.2
   },
   "s27": {
    "concept": "boxfill",
-   "views": 1484,
+   "views": 1488,
    "stayed": 23.1
   },
   "s26": {
    "concept": "domino",
-   "views": 1524,
+   "views": 1523,
    "stayed": 31.5
   },
   "s25": {
    "concept": "nest",
-   "views": 1627
+   "views": 1630
   },
   "s24": {
    "concept": "xylo",
-   "views": 2125,
+   "views": 2128,
    "stayed": 39.8
   },
   "s23": {
    "concept": "galton",
-   "views": 27085,
+   "views": 27092,
    "stayed": 55.2
   },
   "s22": {
    "concept": "pendulum",
-   "views": 4210
+   "views": 4212
   },
   "s21": {
    "concept": "sort",
-   "views": 1091
+   "views": 1093
   },
   "s20": {
    "concept": "shapes",
-   "views": 1222
+   "views": 1225
   },
   "s19": {
    "concept": "dice",
-   "views": 3775
+   "views": 3779
   },
   "s18": {
    "concept": "cloth",
-   "views": 1866
+   "views": 1867
   },
   "s17": {
    "concept": "domino",
-   "views": 1384
+   "views": 1390
   },
   "s16": {
    "concept": "xylo",
-   "views": 27541,
+   "views": 27546,
    "stayed": 55.7
   },
   "s15": {
@@ -121,55 +121,67 @@
   },
   "s32": {
    "concept": "sort",
-   "views": 309
+   "views": 312
   },
   "s31": {
    "concept": "tetris",
-   "views": 33274
+   "views": 33313
   },
   "s30": {
    "concept": "cloth",
-   "views": 1580
+   "views": 1584
   },
   "s35": {
    "concept": "fit",
-   "views": 35227
+   "views": 35209
   },
   "s34": {
    "concept": "xylo",
-   "views": 30926
+   "views": 31191
   },
   "s33": {
    "concept": "ring",
-   "views": 10022
+   "views": 10122
   },
   "s38": {
    "concept": "tetris",
-   "views": 31821
+   "views": 34485
   },
   "s37": {
    "concept": "funnel",
-   "views": 1093
+   "views": 1100
   },
   "s36": {
    "concept": "pendulum",
-   "views": 1594
+   "views": 1646
   },
   "s41": {
    "concept": "dice",
-   "views": 2052
+   "views": 2252
   },
   "s40": {
    "concept": "ring",
-   "views": 1059
+   "views": 1070
   },
   "s39": {
    "concept": "boxfill",
-   "views": 941
+   "views": 946
   },
   "s42": {
    "concept": "shapes",
-   "views": 1361
+   "views": 2233
+  },
+  "s45": {
+   "concept": "tetris",
+   "views": 2762
+  },
+  "s44": {
+   "concept": "xylo",
+   "views": 1290
+  },
+  "s43": {
+   "concept": "fit",
+   "views": 36851
   }
  }
 }

@@ -1,0 +1,22 @@
+{
+ "name": "s46",
+ "concept": "galton",
+ "title": "Random chaos… perfect curve?! 🤯📈 #satisfying #shorts",
+ "description": "150 balls bounce through a peg board and stack into a bell curve. 3D animation.\n\nSubscribe to @SatisFit3D for more satisfying 3D simulations!\n#satisfying #oddlysatisfying #3danimation #physics #asmr #shorts",
+ "bg": "lilac",
+ "balls": 150,
+ "bins": [
+  0,
+  1,
+  5,
+  11,
+  39,
+  34,
+  36,
+  17,
+  6,
+  1,
+  0
+ ],
+ "pov": "multi"
+}
