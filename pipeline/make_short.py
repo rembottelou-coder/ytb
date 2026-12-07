@@ -119,6 +119,10 @@ concept = os.environ.get("CONCEPT")
 if not concept and slot_kind == "winner":
     recent4 = [c for c, _ in allhist[-4:]]
     cands = [c for c in WINNERS if c not in recent4]
+    if not cands:
+        # 07/12: only fit + tetris were >= 1.3 and both were in the last 4 -> the slot fell back to the least-used
+        # concept (sort, the channel's worst). Use the next-best performers instead ("near-winners").
+        cands = [c for c in sorted(perf, key=lambda c: -perf[c]) if c in ALL and c != "soft" and c not in recent4][:2]
     if cands:
         last_seen = {c: max([i for i, (cc, _) in enumerate(allhist) if cc == c] or [-1]) for c in cands}
         # the format seen longest ago first, weighted by how well it performs

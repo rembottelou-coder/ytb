@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "note": "views = Studio Shorts list; stayed = % 'Ont continué de regarder' (vs swiped) in video analytics",
  "shorts": {
   "s29": {
@@ -125,7 +125,7 @@
   },
   "s31": {
    "concept": "tetris",
-   "views": 33377
+   "views": 33376
   },
   "s30": {
    "concept": "cloth",
@@ -137,15 +137,15 @@
   },
   "s34": {
    "concept": "xylo",
-   "views": 31254
+   "views": 31257
   },
   "s33": {
    "concept": "ring",
-   "views": 10153
+   "views": 10156
   },
   "s38": {
    "concept": "tetris",
-   "views": 34952
+   "views": 34965
   },
   "s37": {
    "concept": "funnel",
@@ -157,7 +157,7 @@
   },
   "s41": {
    "concept": "dice",
-   "views": 2403
+   "views": 2405
   },
   "s40": {
    "concept": "ring",
@@ -165,59 +165,71 @@
   },
   "s39": {
    "concept": "boxfill",
-   "views": 992
+   "views": 995
   },
   "s42": {
    "concept": "shapes",
-   "views": 3285
+   "views": 3286
   },
   "s45": {
    "concept": "tetris",
-   "views": 24415
+   "views": 24422
   },
   "s44": {
    "concept": "xylo",
-   "views": 1484
+   "views": 1489
   },
   "s43": {
    "concept": "fit",
-   "views": 39981
+   "views": 39988
   },
   "s48": {
    "concept": "fit",
-   "views": 2823
+   "views": 2834
   },
   "s47": {
    "concept": "boxfill",
-   "views": 1928
+   "views": 1942
   },
   "s46": {
    "concept": "galton",
-   "views": 1292
+   "views": 1293
   },
   "s51": {
    "concept": "tetris",
-   "views": 32965
+   "views": 33062
   },
   "s50": {
    "concept": "nest",
-   "views": 10633
+   "views": 10789
   },
   "s49": {
    "concept": "xylo",
-   "views": 1151
+   "views": 1171
   },
   "s54": {
    "concept": "fit",
-   "views": 36339
+   "views": 36486
   },
   "s53": {
    "concept": "ring",
-   "views": 1583
+   "views": 1603
   },
   "s52": {
    "concept": "pendulum",
-   "views": 1231
+   "views": 1265
+  },
+  "s57": {
+   "concept": "tetris",
+   "views": 2592
+  },
+  "s56": {
+   "concept": "funnel",
+   "views": 1159
+  },
+  "s55": {
+   "concept": "xylo",
+   "views": 1125
   }
  }
 }
