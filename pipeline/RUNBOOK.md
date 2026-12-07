@@ -7,7 +7,8 @@ signed in inside the Claude desktop app's built-in browser (account of the chann
 Selection (since 01/12, see feedback below): **2 Shorts out of 3 are a "winner" format** (`idx % 3 != 2`: concepts whose
 geometric-mean views are ≥ 1.3× the channel in `shorts/perf.json` — fit, tetris, xylo, galton on 01/12 — and not used in
 the last 4 Shorts), each time seen from a **new point of view** (`POV_OPTIONS`, never the same POV as that concept's
-previous Short); **the 3rd Short (`idx % 3 == 2`) explores** another concept (not in the last 6, least used first). The 3
+previous Short; since 07/12, if every winner is in the last 4 — only fit + tetris were ≥ 1.3 that day — the slot takes
+the 2 next-best performers not in the last 4, e.g. galton / nest); **the 3rd Short (`idx % 3 == 2`) explores** another concept (not in the last 6, least used first). The 3
 Shorts of a day are still 3 different concepts. Check the `concept … pov … slot …` line in run.log; force with `CONCEPT=` /
 `POV=` / `SLOT=winner|explore`; `DRYRUN=1` prints the choice without rendering. `soft` (old pale look) is only used when forced.
 POVs: fit `classic|top|low`, tetris `multi|front|multi2`, xylo `front|follow|multi|top` (follow = "POV: you are the ball"
