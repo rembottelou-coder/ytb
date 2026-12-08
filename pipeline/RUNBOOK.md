@@ -4,26 +4,52 @@ Channel: **SatisFit 3D** (@SatisFit3D), YouTube Studio channel id `UCFs5CBPK9Xgr
 signed in inside the Claude desktop app's built-in browser (account of the channel owner).
 
 ## Concepts
-Selection (since 01/12, see feedback below): **2 Shorts out of 3 are a "winner" format** (`idx % 3 != 2`: concepts whose
-geometric-mean views are ≥ 1.3× the channel in `shorts/perf.json` — fit, tetris, xylo, galton on 01/12 — and not used in
-the last 4 Shorts), each time seen from a **new point of view** (`POV_OPTIONS`, never the same POV as that concept's
-previous Short; since 07/12, if every winner is in the last 4 — only fit + tetris were ≥ 1.3 that day — the slot takes
-the 2 next-best performers not in the last 4, e.g. galton / nest); **the 3rd Short (`idx % 3 == 2`) explores** another concept (not in the last 6, least used first). The 3
-Shorts of a day are still 3 different concepts. Check the `concept … pov … slot …` line in run.log; force with `CONCEPT=` /
-`POV=` / `SLOT=winner|explore`; `DRYRUN=1` prints the choice without rendering. `soft` (old pale look) is only used when forced.
-POVs: fit `classic|top|low`, tetris `multi|front|multi2`, xylo `front|follow|multi|top` (follow = "POV: you are the ball"
-ride-down camera), galton `front|multi|tilt` (all checked on 01/12 previews). Concepts:
-fit, soft (3-clip "Angle" / "% SOFT" formats) and single-clip scenes `c_nest.py`, `c_dice.py`,
+Selection (since **08/12**, see feedback below): **1 Short out of 3 (`idx % 3 == 0`, i.e. the 19:00 one) is a winner** —
+the best formats in `shorts/perf.json` (fit + tetris on 08/12, ≥ 1.3× the channel, not in the last 4 → they alternate
+day after day) — **always in a NEW SKIN** (new material / colours: `SKIN_OPTIONS` in make_short.py, least-used first,
+never the same as that concept's previous Short). **The 2 other Shorts are NEW**: concepts never posted on the channel go
+first (strictly), then the least-used concept not in the last 6 (winners excluded). The 3 Shorts of a day are 3
+different concepts. Check the `concept … pov … skin … slot …` line in run.log; force with `CONCEPT=` / `POV=` / `SKIN=` /
+`SLOT=winner|explore`; `DRYRUN=1` prints the choice without rendering (a dry run for idx+1/idx+2 cannot see Shorts not
+rendered yet). `soft` (old pale look) is only used when forced.
+Skins: fit `marble|gold|rainbow|watermelon|orange|holo|wood` (scene.py `SKIN`; watermelon / orange have fruit flesh on the
+cut faces), tetris `ombre|wood|metal|neon|candy` (c_tetris.py `SKIN`; `marble` exists but looked weak), slice `soap|sand`.
+POVs: fit `classic|low` (top dropped 08/12: 2.8k / 1k vs 35–40k), tetris `multi|front|multi2`, xylo `front|follow|multi|top`
+(follow = "POV: you are the ball" ride-down camera), galton `front|multi|tilt`.
+Concepts: fit, soft (3-clip "Angle" / "% SOFT" formats) and single-clip scenes `c_nest.py`, `c_dice.py`,
 `c_shapes.py`, `c_domino.py`, `c_cloth.py`, `c_galton.py`, `c_pendulum.py` (rainbow pendulum wave, marimba note per swing),
 `c_sort.py` (ball-sort puzzle in glass tubes; added 20/11 for more variety), `c_xylo.py` (rainbow xylophone staircase, balls bounce down playing notes; added 21/11),
 `c_boxfill.py` (rainbow ball rain filling a glass box / hexagon / jar in layers, multi-angle; added 24/11),
 `c_funnel.py` (striped balls spiral down a gravity-well "coin funnel" into a glass tube, multi-angle; added 24/11),
 `c_ring.py` (ball bouncing inside spinning neon rings with gaps, a note + colour change on every bounce, rings pop as it escapes — the viral "will it escape?" format; added 26/11),
-`c_tetris.py` (candy tetrominoes glide, spin and drop into an upright board until it is filled with no gap, rows flash bottom→top; random drop-valid tiling, multi-angle; added 26/11) (helpers in `common.py`, sounds in `sfx.py`,
+`c_tetris.py` (candy tetrominoes glide, spin and drop into an upright board until it is filled with no gap, rows flash bottom→top; random drop-valid tiling, multi-angle; added 26/11),
+**new 08/12:** `c_stack.py` (the mobile "Stack" game: slabs slide in faster and faster and stop PERFECTLY, white flash + rising
+note on every drop, isometric ortho camera rising with the tower, background hue drifting, final pull-back),
+`c_slice.py` (ASMR soap / kinetic-sand cutting: layered rainbow block on a wooden board, brushed-steel knife, every slice
+tips over onto the previous ones with rigid-body physics, new `crunch` sound; wide → close-up → other side → fanned slices),
+`c_holewall.py` ("hole in the wall", built on fit's "only ONE angle fits" recipe: a star / heart / triangle / cross races
+down a corridor of walls, twists to each hole's angle at the last moment, cleared walls sink into the floor, it stops
+flush in the last dark wall, front view; rider POV)
+(helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
-`STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality.
+`STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
+fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 28 28`).
+**Keep innovating (08/12):** when the DRYRUN shows that no never-posted concept is left for the "new" slots, build ONE new
+`c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
+wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
+`TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
+the normal pick — never post something broken. Ideas never done yet: marble run in a spiral glass tube, jelly cubes
+squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon, candy
+under a hydraulic press, magnetic balls snapping into a shape, combination lock / key opening, pin-art board, gears
+clockwork, coin pusher, colour-sorting conveyor, origami fold.
 
 ## User feedback (keep applying every day)
+- 08/12: "pour les vidéos à venir, diversifie, là ça devient très redondant, on poste tout le temps pareil. Ce qui marche
+  le plus c'est le format tetris et la boule qui tombe (fit), donc tu peux rester autour de ça mais innove : nouvelles
+  couleurs, d'autres matières pour la boule qui tombe, et ensuite innove pour d'autres vidéos, du jamais vu sur la chaîne".
+  → winners down to 1 Short a day and always in a new skin (fit: marble / gold / rainbow / watermelon / orange / holo;
+  tetris: ombre / wood / metal / neon), 2 Shorts a day are new formats (stack, slice, holewall added 08/12; keep adding
+  one when none is left, see Concepts). Never post two days running with the same look.
 - 01/12: "on peut faire mieux, continue de diversifier, appuie-toi sur ce qui fait le plus de vues sur la chaîne, des
   différents pov, en bref améliorer". Data (01/12): fit 38k / 35k, tetris 33k / 29k, xylo 30k / 28k, galton 27k; ring 9.6k;
   everything else 0.3–4k. → winner formats get 2 of 3 daily slots, always with a new POV / variant (see Concepts), the 3rd

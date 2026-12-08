@@ -20,6 +20,13 @@ Force with CONCEPT=, POV=, SLOT=winner|explore; DRYRUN=1 only prints the choice.
   funnel  striped balls spiral down a gravity-well funnel and stack into a glass tube, MULTI-ANGLE  [24/11]
   ring    ball bounces inside spinning neon rings with gaps, note on every bounce, rings pop as it escapes  [26/11]
   tetris  candy tetrominoes glide, rotate and drop into an upright board until it is filled with no gap, rows flash, MULTI-ANGLE  [26/11]
+  stack   "Stack" game tower: slabs slide in faster and faster and stop PERFECTLY, note + flash each, isometric camera  [08/12]
+  slice   ASMR soap / kinetic-sand cutting: layered rainbow block, chrome knife, slices topple (rigid body), crunch  [08/12]
+  holewall a shape races through walls, twisting to each hole's angle; stops flush in the last wall, rider POV  [08/12]
+08/12 (user: "très redondant… innove, nouvelles couleurs / matières pour la boule qui tombe, du jamais vu"):
+  - 1 Short out of 3 (idx % 3 == 0) is a winner (fit / tetris…) in a NEW SKIN (material / colours, SKIN_OPTIONS, least
+    used first, never the same as that concept's previous Short); force with SKIN=
+  - the 2 others are NEW: never-used concepts first, else the least-used concept not in the last 6 (no winners)
 """
 import os, sys, json, random, subprocess, glob, shutil
 
@@ -73,9 +80,19 @@ HOOKS = {
     "funnel": ["Which colour lands last?", "Round and round...", "Wait for the last one"],
     "tetris": ["Zero gaps?", "Will the last piece fit?", "Perfect fit?"],
     "ring": ["Will it escape?", "Every bounce is a note", "Wait for it..."],
+    "stack": ["Can it stay PERFECT?", "Don't miss one...", "Perfect every time?"],
+    "slice": ["Sound ON", "So crunchy...", "Wait for the layers"],
+    "holewall": ["Will it fit through?", "Only ONE angle works", "Wait for the last wall"],
 }
-ALL = ["fit", "soft", "nest", "dice", "shapes", "domino", "cloth", "galton", "pendulum", "sort", "xylo", "boxfill", "funnel", "tetris", "ring"]
-WEIGHTS = {"fit": 1, "soft": 1, "nest": 1.2, "dice": 1.2, "shapes": 1.1, "domino": 1.1, "cloth": 1, "galton": 1, "pendulum": 1.2, "sort": 1.2, "xylo": 1.2, "boxfill": 1.4, "funnel": 1.4, "tetris": 1.4, "ring": 1.6}
+ALL = ["fit", "soft", "nest", "dice", "shapes", "domino", "cloth", "galton", "pendulum", "sort", "xylo", "boxfill", "funnel", "tetris", "ring",
+       "stack", "slice", "holewall"]
+WEIGHTS = {"fit": 1, "soft": 1, "nest": 1.2, "dice": 1.2, "shapes": 1.1, "domino": 1.1, "cloth": 1, "galton": 1, "pendulum": 1.2, "sort": 1.2, "xylo": 1.2, "boxfill": 1.4, "funnel": 1.4, "tetris": 1.4, "ring": 1.6,
+           "stack": 1.6, "slice": 1.6, "holewall": 1.8}
+# 08/12: skins = new materials / colours for the winners (the look changes every time, the recipe that works stays)
+SKIN_OPTIONS = {"fit": ["marble", "gold", "rainbow", "watermelon", "orange", "holo", "wood"],
+                "tetris": ["ombre", "wood", "metal", "neon", "candy"],
+                "slice": ["soap", "sand"]}
+SKIN_DEFAULT = {"fit": "wood", "tetris": "candy"}       # look of every Short made before 08/12
 def perf_factors():
     """concept -> multiplier from shorts/perf.json (views + 'stayed' %), clipped to [0.5, 2.5]; unknown -> 1."""
     import math
@@ -110,11 +127,13 @@ hist = [c for c, _ in allhist[-6:]]
 # galton on 01/12). Two Shorts out of three (idx % 3 != 2) are a winner format seen from a NEW point of view / variant
 # (a winner may come back after 4 Shorts); the third (idx % 3 == 2) explores another concept (old rule: not in the
 # last 6, least used first). POV_OPTIONS rotate per concept so the same format never looks the same twice in a row.
-POV_OPTIONS = {"fit": ["classic", "top", "low"], "tetris": ["multi", "front", "multi2"],
+# 08/12: fit "top" dropped (2.8k / 1k views vs 35-40k for classic / low)
+POV_OPTIONS = {"fit": ["classic", "low"], "tetris": ["multi", "front", "multi2"],
                "xylo": ["front", "follow", "multi", "top"], "galton": ["front", "multi", "tilt"]}
 perf = perf_factors()
 WINNERS = [c for c in sorted(perf, key=lambda c: -perf[c]) if perf[c] >= 1.3 and c in ALL][:5] or ["fit", "tetris", "xylo", "galton"]
-slot_kind = os.environ.get("SLOT") or ("explore" if idx % 3 == 2 else "winner")
+# 08/12: one winner per day (idx % 3 == 0, in a new skin), the two others are new / explore
+slot_kind = os.environ.get("SLOT") or ("winner" if idx % 3 == 0 else "explore")
 concept = os.environ.get("CONCEPT")
 if not concept and slot_kind == "winner":
     recent4 = [c for c, _ in allhist[-4:]]
@@ -140,6 +159,10 @@ if not concept:
             uses[json.load(open(j)).get("concept")] += 1
         except Exception:
             pass
+    # 08/12 ("du jamais vu sur la chaîne"): concepts never posted go first, strictly
+    never = [c for c in cands if uses[c] == 0]
+    if never:
+        cands = never
     low = min(uses[c] for c in cands)
     # 26/11: performance-aware. Concepts within 1 use of the least-used stay eligible, weighted by how well the
     # concept actually did on the channel (shorts/perf.json: geometric-mean views vs channel), so winners come back
@@ -161,7 +184,26 @@ if not pov and concept in POV_OPTIONS:
     pov = rng.choice([o for o in choices if cnt[o] == m])
 if pov:
     os.environ["POV"] = pov                 # read by c_*.py / scene.py (inherited by the render subprocesses)
-print("concept", concept, "pov", pov, "slot", slot_kind, "history", hist, flush=True)
+skin = os.environ.get("SKIN")
+if not skin and concept in SKIN_OPTIONS:
+    used_sk = []
+    for j in sorted(glob.glob(os.path.join(ROOT, "shorts", "s*.json")), key=lambda q: int(os.path.basename(q)[1:-5])):
+        if os.path.basename(j) == name + ".json":
+            continue
+        try:
+            d = json.load(open(j))
+        except Exception:
+            continue
+        if d.get("concept") == concept:
+            used_sk.append(d.get("skin") or SKIN_DEFAULT.get(concept))
+    opts = SKIN_OPTIONS[concept]
+    cnt = {o: used_sk.count(o) for o in opts}
+    choices = [o for o in opts if not used_sk or o != used_sk[-1]] or opts
+    m = min(cnt[o] for o in choices)
+    skin = [o for o in choices if cnt[o] == m][0]     # in SKIN_OPTIONS order: the newest looks first
+if skin:
+    os.environ["SKIN"] = skin
+print("concept", concept, "pov", pov, "skin", skin, "slot", slot_kind, "history", hist, flush=True)
 if os.environ.get("DRYRUN"):
     sys.exit(0)
 
@@ -174,12 +216,25 @@ if concept == "fit":
     sd = os.path.join(P, "shorts", name)
     subprocess.run(["python3", "compose.py", sd, "Angle"] + [f"{a}°" for a in angles], check=True)
     wood = {"oak": "oak", "walnut": "walnut", "maple": "maple", "cherry": "cherry wood"}[pal]
+    if skin and skin != "wood":
+        wood = {"marble": "marble", "gold": "solid gold", "rainbow": "rainbow", "watermelon": "watermelon",
+                "orange": "orange", "holo": "holographic"}[skin]
+    SKIN_TITLES = {
+        "marble": ["Marble sphere vs slots… only ONE angle 🤍😳 #satisfying #shorts", f"This marble sphere needs EXACTLY 0° 🎯 #satisfying #shorts"],
+        "gold": ["Solid gold sphere, perfect fit? ✨😳 #satisfying #shorts", f"Gold sphere: {a1}°, {a2}°… or 0°? 🤯✨ #satisfying #shorts"],
+        "rainbow": ["Rainbow sphere: only 0° fits 🌈😮‍💨 #satisfying #shorts", f"{nslab} rainbow slices, ONE perfect angle 🌈 #satisfying #shorts"],
+        "watermelon": ["Watermelon perfect fit 🍉😮‍💨 #satisfying #shorts", "Sliced watermelon vs slots… wait for 0° 🍉 #satisfying #shorts"],
+        "orange": ["Sliced orange, perfect fit? 🍊😳 #satisfying #shorts", "Only ONE angle for this orange 🍊🎯 #satisfying #shorts"],
+        "holo": ["Holographic sphere vs slots 🔮😮‍💨 #satisfying #shorts", "This holo sphere needs the exact angle 🔮🎯 #satisfying #shorts"],
+    }
     title = rng.choice([
         "Only ONE angle fits perfectly 🪵 #satisfying #3d #shorts",
         f"{a1}° vs {a2}° vs 0°… which one fits? 🤯 #satisfying #shorts",
         "Wait for the PERFECT FIT 😮‍💨 #satisfying #3danimation #shorts",
         f"This {wood} sphere needs the exact angle 🎯 #satisfying #shorts",
         f"So close at {a2}°… #satisfying #oddlysatisfying #shorts"])
+    if skin in SKIN_TITLES:
+        title = rng.choice(SKIN_TITLES[skin])
     desc = (f"{a1}°? Crash. {a2}°? Still no. 0°... PERFECT FIT ✅\n"
             f"A sliced {wood} sphere ({nslab} slices) dropped into a slotted block — 3D physics simulation.\n\n")
     meta = {"palette": pal, "angles": angles, "nslab": nslab}
@@ -274,11 +329,39 @@ else:
         desc = (f"{meta['n']} striped candy balls roll round and round a gravity-well funnel, faster and faster, "
                 "then drop one by one into a glass tube that ends up perfectly full. 3D animation.\n\n")
     elif concept == "tetris":
+        TSK = {"wood": ["Wooden Tetris, zero gaps 🪵🧩 #satisfying #shorts", "Rainbow wood blocks, PERFECT fit 🪵🌈 #satisfying #shorts"],
+               "metal": ["Metal Tetris, not one gap 🧩✨ #satisfying #asmr #shorts", "Chrome Tetris pieces, perfect fit 🤯🧩 #satisfying #shorts"],
+               "neon": ["Neon Tetris in the dark ⚡🧩 #satisfying #shorts", "Glowing Tetris, zero gaps 💡🧩 #satisfying #shorts"],
+               "ombre": ["Sunset Tetris… perfect gradient 🌅🧩 #satisfying #shorts", "Tetris, but it's a perfect gradient 🌈🧩 #satisfying #shorts"]}
         title = rng.choice([f"{meta['n']} Tetris pieces, ZERO gaps 🧩🌈 #satisfying #shorts",
                             "The most satisfying Tetris ever… wait for the last piece 🧩 #satisfying #shorts",
                             f"Filling a {meta['cols']}x{meta['rows']} board perfectly 🧩✨ #satisfying #asmr #shorts"])
-        desc = (f"{meta['n']} glossy candy Tetris pieces glide in, spin and drop into a{'n' if meta['cols'] == 8 else ''} {meta['cols']}x{meta['rows']} board "
+        sk = meta.get("skin", "candy")
+        if sk in TSK:
+            title = rng.choice(TSK[sk])
+        what = {"wood": "rainbow wooden", "metal": "anodized metal", "neon": "glowing neon", "ombre": "sunset-gradient"}.get(sk, "glossy candy")
+        desc = (f"{meta['n']} {what} Tetris pieces glide in, spin and drop into a{'n' if meta['cols'] == 8 else ''} {meta['cols']}x{meta['rows']} board "
                 "until it is filled with not a single gap — then every row lights up. 3D animation with sound.\n\n")
+    elif concept == "stack":
+        title = rng.choice([f"{meta['n']} perfect drops in a row 🟪😮‍💨 #satisfying #shorts",
+                            "The most perfect Stack tower ever 🌈 #satisfying #asmr #shorts",
+                            "Not a single millimetre off… 😳🟧 #satisfying #shorts"])
+        desc = (f"{meta['n']} glossy slabs slide in faster and faster and land PERFECTLY on top of each other — "
+                "every perfect drop plays the next note. 3D animation with sound.\n\n")
+    elif concept == "slice":
+        what = {"soap": "soap", "sand": "kinetic sand"}[meta["skin"]]
+        title = rng.choice([f"Cutting rainbow {what} 🌈🔪 sound ON #satisfying #asmr #shorts",
+                            f"The crunchiest {what} cutting 😮‍💨🔊 #satisfying #asmr #shorts",
+                            f"{meta['ns']} slices of rainbow {what} 🌈 #satisfying #shorts"])
+        desc = (f"A block of layered rainbow {what} cut into {meta['ns']} slices — every slice tips over and shows its "
+                "layers. ASMR 3D animation with crunchy sound.\n\n")
+    elif concept == "holewall":
+        sh = meta["shape"]
+        title = rng.choice([f"Can the {sh} fit through every wall? 😳 #satisfying #shorts",
+                            f"{meta['walls']} walls, {meta['walls']} angles, one {sh} 🎯 #satisfying #shorts",
+                            f"The last wall is SO tight… 😮‍💨 #satisfying #shorts"])
+        desc = (f"A glossy {sh} races through {meta['walls']} colourful walls — every hole is at a different angle and it "
+                "twists at the last moment to slip through, then stops perfectly flush in the last one. 3D animation.\n\n")
     elif concept == "ring":
         title = rng.choice([f"Escape {meta['rings']} rings… every bounce is a note 🎶 #satisfying #asmr #shorts",
                             f"{meta['bounces']} bounces to freedom 😳🎵 #satisfying #shorts",
@@ -309,9 +392,11 @@ TITLE_HOOKS = {
     "tetris": ["Zero gaps. Not one. 🧩🤯 #satisfying #shorts", "The last piece was SO close… 🧩😮‍💨 #satisfying #shorts"],
     "ring": ["Will it escape? 😳🎶 #satisfying #asmr #shorts", "Every bounce is a note… wait for it 🎵 #satisfying #shorts"],
 }
-if concept in TITLE_HOOKS and rng.random() < 0.65:
+# 08/12: a new skin IS the hook (title names the new material / look): keep the skin title
+new_look = bool(skin) and skin != SKIN_DEFAULT.get(concept) and concept in ("fit", "tetris")
+if concept in TITLE_HOOKS and rng.random() < 0.65 and not new_look:
     title = rng.choice(TITLE_HOOKS[concept])
-if (concept, pov) in POV_TITLES and rng.random() < 0.6:
+if (concept, pov) in POV_TITLES and rng.random() < 0.6 and not new_look:
     title = rng.choice(POV_TITLES[(concept, pov)])
 # never reuse a title (user feedback 17/11): fall back to generic variants if the picked one already exists
 prev_titles = set()
@@ -332,6 +417,8 @@ desc += "Subscribe to @SatisFit3D for more satisfying 3D simulations!\n#satisfyi
 shutil.copy(os.path.join(sd, "final.mp4"), os.path.join(ROOT, "shorts", name + ".mp4"))
 if pov:
     meta["pov"] = pov
+if skin:
+    meta["skin"] = skin
 json.dump(dict(name=name, concept=concept, title=title, description=desc, **meta),
           open(os.path.join(ROOT, "shorts", name + ".json"), "w"), ensure_ascii=False, indent=1)
 print("READY", name, title)

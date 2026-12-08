@@ -162,5 +162,26 @@ def reverb(x, wet=0.22, length=1.4, damp=3.2, seed_=11):
     return x + wet * y * (np.abs(x).max() / (np.abs(y).max() + 1e-9))
 
 
+def crunch(mag=1.0, pitch=1.0, length=0.42):   # 08/12: soap / kinetic-sand cutting ASMR (dense crackle grains)
+    n = int(SR * length); s = np.zeros(n)
+    for _ in range(int(140 * length / 0.42)):
+        st = int(_rng.beta(1.3, 2.2) * (n - 400))
+        L = int(_rng.uniform(60, 260)); t = np.arange(L) / SR
+        g = _rng.normal(0, 1, L) * np.exp(-t * _rng.uniform(300, 900)) * _rng.uniform(0.2, 1.0)
+        s[st:st + L] += g
+    # brighten / remove rumble: first difference, then a gentle body resonance
+    s = np.concatenate([[0], np.diff(s)]) * 0.7 + 0.3 * s
+    t = _t(length)
+    s += 0.25 * np.sin(2 * np.pi * 180 * pitch * t) * _env(t, 18) * _rng.normal(1, 0.1)
+    return s / (np.abs(s).max() + 1e-9) * 0.75 * mag * np.minimum(1, t / 0.01)
+
+
+def bloop(mag=1.0, pitch=1.0):         # 08/12: soft rising "bloop" for perfect placements / pass-throughs
+    t = _t(0.22)
+    f = 380 * pitch * (1 + 0.9 * (1 - np.exp(-t * 30)))
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(t, 16) * np.minimum(1, t / 0.003)
+    return s * 0.55 * mag
+
+
 SOUNDS = {"knock": knock, "thock": thock, "clack": clack, "click": click, "clink": clink, "thud": thud,
-          "squish": squish, "ding": ding, "pop": pop, "chord": chord}
+          "squish": squish, "ding": ding, "pop": pop, "chord": chord, "crunch": crunch, "bloop": bloop}

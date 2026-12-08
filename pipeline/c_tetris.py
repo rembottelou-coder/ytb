@@ -19,7 +19,13 @@ COLS = int(os.environ.get("COLS", random.choice([6, 6, 8])))
 ROWS = int(os.environ.get("ROWS", 8 if COLS == 6 else 7))
 if (COLS * ROWS) % 4:
     ROWS += 1
-BG = os.environ.get("BG", pick_bg())
+# 08/12 (user: "ça devient très redondant… innove, de nouvelles couleurs / matières"): SKIN changes the whole look
+# candy (original) | wood (rainbow-stained wooden toy) | metal (anodized) | neon (glowing on black) | ombre (sunset
+# gradient by height, not by letter) | marble (white + black stone, gold board: weak in tests 08/12, not in rotation)
+SKIN = os.environ.get("SKIN", "candy")
+_BG_FOR = {"wood": ["sand", "peach", "sage", "mint"], "metal": ["electric", "violet", "aqua", "coral"],
+           "neon": [(0.018, 0.016, 0.03)], "ombre": ["electric", "violet", "aqua"], "marble": ["sand", "rose", "sky"]}
+BG = os.environ.get("BG") or (random.choice(_BG_FOR[SKIN]) if SKIN in _BG_FOR else pick_bg())
 
 # ---------- tiling of the board by tetrominoes, with a drop-valid order ----------
 BASE = {"I": [(0, 0), (1, 0), (2, 0), (3, 0)], "O": [(0, 0), (1, 0), (0, 1), (1, 1)],
@@ -134,6 +140,7 @@ Z0 = 0.18                                   # board floor height (top of the bas
 
 # board: base, two side posts, back panel, thin glass front
 style = random.choice(["white", "black", "gold"])
+style = {"neon": "black", "marble": "gold", "wood": random.choice(["white", "gold"])}.get(SKIN, style)
 if style == "gold":
     fm = metal("frame", (1.0, 0.74, 0.32), 0.16)
 elif style == "black":
@@ -155,6 +162,53 @@ off = random.randrange(len(RAINBOW))
 letters = list(BASE)
 random.shuffle(letters)
 LCOL = {k: RAINBOW[(off + 1 + i * 10 // 7) % len(RAINBOW)] for i, k in enumerate(letters)}
+SUNSET = [(0.55, 0.05, 0.55), (0.85, 0.08, 0.45), (1.0, 0.22, 0.28), (1.0, 0.45, 0.12), (1.0, 0.68, 0.08), (1.0, 0.88, 0.25)]
+if random.random() < 0.5:
+    SUNSET = [(0.05, 0.10, 0.55), (0.05, 0.35, 0.90), (0.05, 0.65, 0.95), (0.10, 0.85, 0.75), (0.45, 0.95, 0.45), (0.85, 1.0, 0.45)]
+NEON_BASE = 1.5
+
+
+def cell_mat(name, kind, cy):
+    """material of one cell of a piece of letter `kind` whose centre row is cy"""
+    col = LCOL[kind]
+    if SKIN == "wood":
+        return stained_wood(name, col, scale=7.0)
+    if SKIN == "metal":
+        return metal(name, srgb_to_lin(col), rough=0.24)
+    if SKIN == "neon":
+        m = plastic(name, tuple(0.12 * x for x in col), rough=0.15, coat=1.0)
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Emission Color"].default_value = (*srgb_to_lin(col), 1); b.inputs["Emission Strength"].default_value = NEON_BASE
+        return m
+    if SKIN == "ombre":
+        u = min(0.999, max(0.0, (cy + 0.5) / ROWS)) * (len(SUNSET) - 1)
+        i = int(u); t = u - i
+        c = tuple(SUNSET[i][j] * (1 - t) + SUNSET[i + 1][j] * t for j in range(3))
+        return plastic(name, c, rough=0.12, coat=1.0)
+    if SKIN == "marble":
+        light = list(BASE).index(kind) % 2 == 0
+        return stone(name, light)
+    return plastic(name, col, rough=0.15, coat=0.9)
+
+
+def stone(name, light):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    n = m.node_tree.nodes; l = m.node_tree.links; b = n["Principled BSDF"]
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping")
+    mp.inputs["Location"].default_value = (random.random() * 9, random.random() * 9, random.random() * 9)
+    mp.inputs["Scale"].default_value = (4, 4, 4)
+    l.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    wv = n.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.2; wv.inputs["Distortion"].default_value = 12
+    wv.inputs["Detail"].default_value = 8
+    l.new(mp.outputs["Vector"], wv.inputs["Vector"])
+    rp = n.new("ShaderNodeValToRGB"); e0, e1 = rp.color_ramp.elements
+    base, vein = ((0.9, 0.9, 0.88), (0.25, 0.25, 0.27)) if light else ((0.02, 0.02, 0.025), (0.75, 0.62, 0.35))
+    e0.position, e0.color = 0.0, (*vein, 1); e1.position, e1.color = 0.14, (*base, 1)
+    l.new(wv.outputs["Fac"], rp.inputs["Fac"]); l.new(rp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.1
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.7; b.inputs["Coat Roughness"].default_value = 0.05
+    return m
 
 
 def cube_mesh():
@@ -175,7 +229,7 @@ for k, (kind, cells, r) in enumerate(seq):
         bev = c.modifiers.new("bev", "BEVEL"); bev.width = 0.035; bev.segments = 3
         for pp in c.data.polygons:
             pp.use_smooth = True
-        m = plastic(f"m{k}_{x}_{y}", LCOL[kind], rough=0.15, coat=0.9)
+        m = cell_mat(f"m{k}_{x}_{y}", kind, cy)
         c.data.materials.append(m)
         row_mats[y].append(m)
         c.parent = piv
@@ -212,8 +266,12 @@ for y in range(ROWS):
     for m in row_mats[y]:
         b = m.node_tree.nodes["Principled BSDF"]
         es = b.inputs["Emission Strength"]
-        b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
-        for ff, v in ((f - 1, 0.0), (f + 2, 1.6), (f + 9, 0.0)):
+        e0 = 0.0
+        if SKIN == "neon":
+            e0 = NEON_BASE                      # glow brighter in the piece colour
+        else:
+            b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        for ff, v in ((f - 1, e0), (f + 2, e0 + (5.0 if SKIN == "neon" else 1.6)), (f + 9, e0)):
             es.default_value = v; es.keyframe_insert("default_value", frame=ff)
     events.append([f, "ding" if y == ROWS - 1 else "pluck", 0.5 if y == ROWS - 1 else 0.65, y, 0.0])
 events.append([FLASH0 + ROWS * ROWSTEP + 4, "chord", 1.0])
@@ -247,4 +305,4 @@ for f, *_ in shots[1:]:
     events.append([f, "whoosh_short", 0.3])
 caption = random.choice(["Perfect fit?", "Not a single gap", "Wait for the last piece", "Oddly perfect"])
 finish(out, events, nframes, res, spp, static_until=LEAD,
-       meta={"concept": "tetris", "cols": COLS, "rows": ROWS, "n": NP, "bg": BG, "frame": style, "pov": POV, "caption": caption})
+       meta={"concept": "tetris", "cols": COLS, "rows": ROWS, "n": NP, "bg": BG, "frame": style, "pov": POV, "skin": SKIN, "caption": caption})

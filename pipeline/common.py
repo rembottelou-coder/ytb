@@ -140,6 +140,29 @@ def glass(name, tint=(0.95, 0.97, 1.0)):
     return m
 
 
+def stained_wood(name, rgb, scale=6.0, rough=0.35, srgb=True):
+    """Wood grain tinted with a colour (08/12: 'rainbow wooden toy' skins). Grain = distorted rings in object space."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    n = m.node_tree.nodes; l = m.node_tree.links; b = n["Principled BSDF"]
+    c = srgb_to_lin(rgb) if srgb else rgb
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale * 0.15, scale)
+    mp.inputs["Location"].default_value = (random.random() * 10, random.random() * 10, random.random() * 10)
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    wv = n.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.rings_direction = "Y"
+    wv.inputs["Scale"].default_value = 1.6; wv.inputs["Distortion"].default_value = 4.0; wv.inputs["Detail"].default_value = 3
+    l.new(mp.outputs["Vector"], wv.inputs["Vector"])
+    rp = n.new("ShaderNodeValToRGB"); e0, e1 = rp.color_ramp.elements
+    e0.position, e0.color = 0.2, (*[x * 0.55 for x in c], 1); e1.position, e1.color = 0.8, (*c, 1)
+    l.new(wv.outputs["Fac"], rp.inputs["Fac"]); l.new(rp.outputs["Color"], b.inputs["Base Color"])
+    bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.05
+    l.new(wv.outputs["Fac"], bp.inputs["Height"]); l.new(bp.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = rough
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.35; b.inputs["Coat Roughness"].default_value = 0.2
+    return m
+
+
 def studio(color_key="peach", strength=1.0, wall_y=4.0, lights=True):
     """Coloured seamless cyclorama backdrop + soft lighting. Returns backdrop object."""
     dark, light = PASTELS[color_key] if color_key in PASTELS else (color_key, color_key)
