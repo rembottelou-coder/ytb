@@ -23,6 +23,7 @@ Force with CONCEPT=, POV=, SLOT=winner|explore; DRYRUN=1 only prints the choice.
   stack   "Stack" game tower: slabs slide in faster and faster and stop PERFECTLY, note + flash each, isometric camera  [08/12]
   slice   ASMR soap / kinetic-sand cutting: layered rainbow block, chrome knife, slices topple (rigid body), crunch  [08/12]
   holewall a shape races through walls, twisting to each hole's angle; stops flush in the last wall, rider POV  [08/12]
+  pinart  giant pin-art board: hidden shapes push ~1000 pins out (rainbow relief by height), click cascades, MULTI-ANGLE  [10/12]
 08/12 (user: "très redondant… innove, nouvelles couleurs / matières pour la boule qui tombe, du jamais vu"):
   - 1 Short out of 3 (idx % 3 == 0) is a winner (fit / tetris…) in a NEW SKIN (material / colours, SKIN_OPTIONS, least
     used first, never the same as that concept's previous Short); force with SKIN=
@@ -83,11 +84,12 @@ HOOKS = {
     "stack": ["Can it stay PERFECT?", "Don't miss one...", "Perfect every time?"],
     "slice": ["Sound ON", "So crunchy...", "Wait for the layers"],
     "holewall": ["Will it fit through?", "Only ONE angle works", "Wait for the last wall"],
+    "pinart": ["Guess the shape...", "What will appear?", "Wait for the last one"],
 }
 ALL = ["fit", "soft", "nest", "dice", "shapes", "domino", "cloth", "galton", "pendulum", "sort", "xylo", "boxfill", "funnel", "tetris", "ring",
-       "stack", "slice", "holewall"]
+       "stack", "slice", "holewall", "pinart"]
 WEIGHTS = {"fit": 1, "soft": 1, "nest": 1.2, "dice": 1.2, "shapes": 1.1, "domino": 1.1, "cloth": 1, "galton": 1, "pendulum": 1.2, "sort": 1.2, "xylo": 1.2, "boxfill": 1.4, "funnel": 1.4, "tetris": 1.4, "ring": 1.6,
-           "stack": 1.6, "slice": 1.6, "holewall": 1.8}
+           "stack": 1.6, "slice": 1.6, "holewall": 1.8, "pinart": 1.8}
 # 08/12: skins = new materials / colours for the winners (the look changes every time, the recipe that works stays)
 SKIN_OPTIONS = {"fit": ["marble", "gold", "rainbow", "watermelon", "orange", "holo", "wood"],
                 "tetris": ["ombre", "wood", "metal", "neon", "candy"],
@@ -362,6 +364,15 @@ else:
                             f"The last wall is SO tight… 😮‍💨 #satisfying #shorts"])
         desc = (f"A glossy {sh} races through {meta['walls']} colourful walls — every hole is at a different angle and it "
                 "twists at the last moment to slip through, then stops perfectly flush in the last one. 3D animation.\n\n")
+    elif concept == "pinart":
+        sh = meta["shapes"]
+        nice = {"sphere": "sphere", "cone": "cone", "pyramid": "pyramid", "star": "star", "heart": "heart", "smiley": "smiley"}
+        title = rng.choice([f"{meta['pins']} pins… guess the last shape 😳 #satisfying #shorts",
+                            "Giant rainbow pin art 🌈📌 sound ON #satisfying #asmr #shorts",
+                            f"Wait for the {nice[sh[-1]]}… 📌😮‍💨 #satisfying #shorts"])
+        desc = (f"A giant pin-art board with {meta['pins']} pins: hidden shapes push from behind ("
+                + ", ".join(nice[x] for x in sh) + ") and every pin lights up in rainbow colours by how far it sticks out, "
+                "then they all snap back flush row by row. 3D animation with ASMR click sound.\n\n")
     elif concept == "ring":
         title = rng.choice([f"Escape {meta['rings']} rings… every bounce is a note 🎶 #satisfying #asmr #shorts",
                             f"{meta['bounces']} bounces to freedom 😳🎵 #satisfying #shorts",
