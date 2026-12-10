@@ -1,0 +1,14 @@
+{
+ "name": "s68",
+ "concept": "pinart",
+ "title": "960 pins… guess the last shape 😳 #satisfying #shorts",
+ "description": "A giant pin-art board with 960 pins: hidden shapes push from behind (star, pyramid, heart) and every pin lights up in rainbow colours by how far it sticks out, then they all snap back flush row by row. 3D animation with ASMR click sound.\n\nSubscribe to @SatisFit3D for more satisfying 3D simulations!\n#satisfying #oddlysatisfying #3danimation #physics #asmr #shorts",
+ "shapes": [
+  "star",
+  "pyramid",
+  "heart"
+ ],
+ "bg": "aqua",
+ "pins": 960,
+ "root": 261.63
+}
