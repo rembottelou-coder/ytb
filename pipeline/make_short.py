@@ -142,6 +142,9 @@ concept = os.environ.get("CONCEPT")
 if not concept and slot_kind == "winner":
     recent4 = [c for c, _ in allhist[-4:]]
     cands = [c for c in WINNERS if c not in recent4]
+    # 11/12: the winner Short must come in a NEW SKIN (user 08/12: "le format tetris et la boule qui tombe… nouvelles
+    # couleurs, d'autres matières") -> only skinnable winners (fit / tetris) when one is available (xylo got picked)
+    cands = [c for c in cands if c in SKIN_OPTIONS and c != "slice"] or cands
     if not cands:
         # 07/12: only fit + tetris were >= 1.3 and both were in the last 4 -> the slot fell back to the least-used
         # concept (sort, the channel's worst). Use the next-best performers instead ("near-winners").
