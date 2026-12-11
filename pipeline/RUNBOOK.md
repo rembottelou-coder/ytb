@@ -33,7 +33,11 @@ flush in the last dark wall, front view; rider POV),
 **new 10/12:** `c_pinart.py` (giant pin-art board, 24x40 = 960 pins in a deep gold-framed case: hidden shapes — sphere /
 cone / pyramid / star then heart / smiley / star — push the pins out from behind, pin heads coloured by protrusion
 (silver flush → rainbow), click grains for every pin that starts / stops, rising plucks, ding per shape, chord + glow on
-the last; pins snap back flush row by row; 3 camera angles cut during the resets; ends flat = seamless loop)
+the last; pins snap back flush row by row; 3 camera angles cut during the resets; ends flat = seamless loop),
+**new 11/12:** `c_magnet.py` (magnetic balls scattered on the floor twitch, leap one by one and SNAP into a perfect square
+pyramid (55) / tetrahedron (56) / standing heart (68), faster and faster; metal click + rising note + colour-tinted flash
+on every snap, bloop per layer, chord + bottom→top glow at the end; `SHAPE=pyramid|tetra|heart`, `PAL=rainbow|chrome|candy`;
+4 camera angles: wide, low close-up, high 3/4, front)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
@@ -42,9 +46,9 @@ fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 
 `c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
 wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
 `TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
-the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12): marble run in a spiral glass tube, jelly cubes
+the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12): marble run in a spiral glass tube, jelly cubes
 squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon, candy
-under a hydraulic press, magnetic balls snapping into a shape, combination lock / key opening, pin-art board, gears
+under a hydraulic press, combination lock / key opening, pin-art board, gears
 clockwork, coin pusher, colour-sorting conveyor, origami fold.
 
 ## User feedback (keep applying every day)
