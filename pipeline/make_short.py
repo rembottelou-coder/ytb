@@ -25,6 +25,8 @@ Force with CONCEPT=, POV=, SLOT=winner|explore; DRYRUN=1 only prints the choice.
   holewall a shape races through walls, twisting to each hole's angle; stops flush in the last wall, rider POV  [08/12]
   pinart  giant pin-art board: hidden shapes push ~1000 pins out (rainbow relief by height), click cascades, MULTI-ANGLE  [10/12]
   magnet  magnetic balls leap one by one and SNAP into a perfect pyramid / tetrahedron / heart, click + note each, MULTI-ANGLE  [11/12]
+  spiral  rainbow marble run: balls roll down a conical spiral (bands light up + tick), drop into a glass tube that holds
+          EXACTLY N balls -> the last one stops flush with the gold rim, MULTI-ANGLE  [12/12]
 08/12 (user: "très redondant… innove, nouvelles couleurs / matières pour la boule qui tombe, du jamais vu"):
   - 1 Short out of 3 (idx % 3 == 0) is a winner (fit / tetris…) in a NEW SKIN (material / colours, SKIN_OPTIONS, least
     used first, never the same as that concept's previous Short); force with SKIN=
@@ -87,11 +89,12 @@ HOOKS = {
     "holewall": ["Will it fit through?", "Only ONE angle works", "Wait for the last wall"],
     "pinart": ["Guess the shape...", "What will appear?", "Wait for the last one"],
     "magnet": ["Will the last one fit?", "Watch them SNAP...", "Wait for the last one"],
+    "spiral": ["Will the tube fill PERFECTLY?", "Room for one more?", "Wait for the last ball"],
 }
 ALL = ["fit", "soft", "nest", "dice", "shapes", "domino", "cloth", "galton", "pendulum", "sort", "xylo", "boxfill", "funnel", "tetris", "ring",
-       "stack", "slice", "holewall", "pinart", "magnet"]
+       "stack", "slice", "holewall", "pinart", "magnet", "spiral"]
 WEIGHTS = {"fit": 1, "soft": 1, "nest": 1.2, "dice": 1.2, "shapes": 1.1, "domino": 1.1, "cloth": 1, "galton": 1, "pendulum": 1.2, "sort": 1.2, "xylo": 1.2, "boxfill": 1.4, "funnel": 1.4, "tetris": 1.4, "ring": 1.6,
-           "stack": 1.6, "slice": 1.6, "holewall": 1.8, "pinart": 1.8, "magnet": 1.8}
+           "stack": 1.6, "slice": 1.6, "holewall": 1.8, "pinart": 1.8, "magnet": 1.8, "spiral": 1.8}
 # 08/12: skins = new materials / colours for the winners (the look changes every time, the recipe that works stays)
 SKIN_OPTIONS = {"fit": ["marble", "gold", "rainbow", "watermelon", "orange", "holo", "wood"],
                 "tetris": ["ombre", "wood", "metal", "neon", "candy"],
@@ -386,6 +389,13 @@ else:
                             f"Wait for the last magnet… 🧲{'❤️' if what == 'heart' else '😳'} #satisfying #shorts"])
         desc = (f"{meta['n']} magnetic {mat} balls twitch, leap one by one and SNAP into a perfect {what} — faster and "
                 "faster, every snap plays the next note, then the whole shape lights up. 3D animation with sound.\n\n")
+    elif concept == "spiral":
+        pal = {"rainbow": "rainbow", "sunset": "sunset", "ocean": "ocean"}[meta["pal"]]
+        title = rng.choice([f"{meta['n']} balls, one tube… PERFECT fit? 🌈😳 #satisfying #shorts",
+                            f"Rainbow marble spiral, wait for the last ball 🌀😮‍💨 #satisfying #shorts",
+                            f"The last marble fits EXACTLY 🌀🎯 #satisfying #asmr #shorts"])
+        desc = (f"{meta['n']} {pal} marbles roll down a spiral track, every stripe ticks and lights up as they pass, then "
+                f"they drop into a glass tube that holds exactly {meta['n']}. Does the last one fit? 3D animation with sound.\n\n")
     elif concept == "ring":
         title = rng.choice([f"Escape {meta['rings']} rings… every bounce is a note 🎶 #satisfying #asmr #shorts",
                             f"{meta['bounces']} bounces to freedom 😳🎵 #satisfying #shorts",
@@ -416,6 +426,7 @@ TITLE_HOOKS = {
     "tetris": ["Zero gaps. Not one. 🧩🤯 #satisfying #shorts", "The last piece was SO close… 🧩😮‍💨 #satisfying #shorts"],
     "ring": ["Will it escape? 😳🎶 #satisfying #asmr #shorts", "Every bounce is a note… wait for it 🎵 #satisfying #shorts"],
     "magnet": ["The last magnet was SO satisfying 🧲😮‍💨 #satisfying #shorts", "Click… click… PERFECT 🧲🤯 #satisfying #asmr #shorts"],
+    "spiral": ["Room for exactly ONE more… 🌀😳 #satisfying #shorts", "This marble run ends PERFECTLY 🌈🤯 #satisfying #asmr #shorts"],
 }
 # 08/12: a new skin IS the hook (title names the new material / look): keep the skin title
 new_look = bool(skin) and skin != SKIN_DEFAULT.get(concept) and concept in ("fit", "tetris")

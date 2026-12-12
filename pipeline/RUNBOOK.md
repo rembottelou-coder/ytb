@@ -37,7 +37,12 @@ the last; pins snap back flush row by row; 3 camera angles cut during the resets
 **new 11/12:** `c_magnet.py` (magnetic balls scattered on the floor twitch, leap one by one and SNAP into a perfect square
 pyramid (55) / tetrahedron (56) / standing heart (68), faster and faster; metal click + rising note + colour-tinted flash
 on every snap, bloop per layer, chord + bottom→top glow at the end; `SHAPE=pyramid|tetra|heart`, `PAL=rainbow|chrome|candy`;
-4 camera angles: wide, low close-up, high 3/4, front)
+4 camera angles: wide, low close-up, high 3/4, front),
+**new 12/12:** `c_spiral.py` (rainbow marble run: 10–12 candy balls roll in one by one from behind down a white conical
+spiral track held by a gold rod + spokes; rainbow bands on the track light up and tick (descending pitch) as each ball
+passes; the balls tip off at the centre and drop into a glass tube that holds EXACTLY N balls, rising pluck per landing;
+the last ball stops flush with the gold rim -> rim flash, ding + chord, column glows bottom -> top; `N=`, `PAL=rainbow|sunset|ocean`,
+`TRACK=white|chrome`; 4 shots: wide 3/4 from above, spiral from above, front, rim close-up for the last ball)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
@@ -46,7 +51,7 @@ fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 
 `c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
 wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
 `TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
-the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12): marble run in a spiral glass tube, jelly cubes
+the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12): jelly cubes
 squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon, candy
 under a hydraulic press, combination lock / key opening, pin-art board, gears
 clockwork, coin pusher, colour-sorting conveyor, origami fold.
