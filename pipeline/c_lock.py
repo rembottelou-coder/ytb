@@ -264,7 +264,7 @@ for k, f0, ok in plan:
             fo = f0 + INS + 20
             if f <= fo:
                 x = TIP_FULL
-            elif f <= fo + 14:
+            elif f < fo + 14:          # (13/12: parked one frame earlier, it overlapped the next key -> black blade)
                 t = (f - fo) / 14
                 x = TIP_FULL + (TRAVEL + 1.4) * t * t
             else:
@@ -272,19 +272,15 @@ for k, f0, ok in plan:
         tipx[k][f] = x
     # the key slides up from below the frame: start a bit lower than the keyway
 for k, f0, ok in plan:
-    for f in range(max(1, f0 - 12), f0 + 1):
-        t = (f - (f0 - 12)) / 12
+    pre = 12 if k == 0 else 3          # later keys: only once the previous key has left the frame
+    for f in range(max(1, f0 - pre), f0 + 1):
+        t = (f - (f0 - pre)) / pre
         tipx[k][f] = TIP_FULL + TRAVEL + 0.7 * (1 - ease_out(t))
 for k, (ko, pts) in enumerate(keys):
-    last = None
+    # 13/12: a key on EVERY frame (sparse keys made the parked keys drift into view and overlap -> black blades)
     for f in range(1, nframes + 1):
-        x = tipx[k][f]
-        if last is None or abs(x - last) > 1e-5 or f == nframes:
-            ko.location = (x, 0, 0); ko.keyframe_insert("location", frame=f)
-            if last is not None and abs(x - last) <= 1e-5:
-                pass
-        last = x
-    set_interp(ko, "LINEAR")
+        ko.location = (tipx[k][f], 0, 0); ko.keyframe_insert("location", frame=f)
+    set_interp(ko, "CONSTANT")
 
 events = []
 zb = [[ZFLOOR] * (nframes + 2) for _ in range(NP)]

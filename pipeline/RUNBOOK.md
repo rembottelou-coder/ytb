@@ -49,7 +49,8 @@ blade (click on every ridge) but stop misaligned -> red flash, plug rattles, buz
 (`KEY=gold|rainbow|chrome`, `WRONG=1|2`) lifts every pin exactly to the shear line, pins light up one by one with rising
 notes, the key TURNS a quarter turn, the shackle springs open, chord + sparkle; 3 shots: front wide, pin close-up, 3/4 for the
 turn. Built hanging at `Z0 = 3.6` because the floor hid the key; aqua / lime / bubblegum backdrops dropped (gold looked
-green, clear acrylic vanished on pink))
+green, clear acrylic vanished on pink). Lesson 13/12: keyframe moving objects on EVERY frame (or CONSTANT) — sparse LINEAR
+keys made the parked keys drift into view and overlap -> black z-fighting blades; scan frames for black pixels before posting)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
