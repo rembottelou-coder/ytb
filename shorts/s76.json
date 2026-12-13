@@ -1,0 +1,11 @@
+{
+ "name": "s76",
+ "concept": "holewall",
+ "title": "7 walls, 7 angles, one star 🎯 #satisfying #shorts",
+ "description": "A glossy star races through 7 colourful walls — every hole is at a different angle and it twists at the last moment to slip through, then stops perfectly flush in the last one. 3D animation.\n\nSubscribe to @SatisFit3D for more satisfying 3D simulations!\n#satisfying #oddlysatisfying #3danimation #physics #asmr #shorts",
+ "shape": "star",
+ "obj": "candy",
+ "walls": 7,
+ "bg": "violet",
+ "root": 261.63
+}
