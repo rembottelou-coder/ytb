@@ -4,7 +4,7 @@ one by one, spin down and SNAP onto their peg EXACTLY in mesh (clack + rising no
 further and further up, faster and faster; the last gear has to mesh with BOTH its neighbour and the goal gear -> the
 goal gear starts to spin, its rainbow face lights up, chord + sparkle, every gear flashes bottom -> top.
 Meshing is exact (pitch radii touch, tooth phase solved per gear), clockwork ticks follow the crank's teeth.
-python3 c_gears.py <out_dir> [seed] [res] [samples]   env: N=6..9  PAL=rainbow|candy|chrome  BOARD=white|wood|dark
+python3 c_gears.py <out_dir> [seed] [res] [samples]   env: N=6..9  PAL=rainbow|candy|chrome  BOARD=navy|teal|dark (wood: zebra stripes + glare, white: blown out)
 """
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,7 @@ spp = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 random.seed(seed)
 N = int(os.environ.get("N", random.choice([7, 8, 8, 9])))
 PAL = os.environ.get("PAL", random.choice(["rainbow", "rainbow", "candy", "chrome"]))
-BOARD = os.environ.get("BOARD", random.choice(["navy", "navy", "wood", "dark"]))
+BOARD = os.environ.get("BOARD", random.choice(["navy", "navy", "teal", "dark"]))
 BG = os.environ.get("BG", random.choice(["violet", "electric", "aqua", "coral", "sunny", "lime"]))
 M = 0.055                     # module (tooth size)
 TH = 0.13                     # gear thickness
@@ -129,6 +129,8 @@ if BOARD == "wood":
     board_m = stained_wood("board", (0.82, 0.58, 0.36), scale=1.2, rough=0.4)
 elif BOARD == "dark":
     board_m = plastic("board", (0.10, 0.10, 0.14), rough=0.55, coat=0.0)
+elif BOARD == "teal":
+    board_m = plastic("board", (0.04, 0.22, 0.26), rough=0.55, coat=0.0)
 elif BOARD == "navy":
     board_m = plastic("board", (0.10, 0.14, 0.32), rough=0.55, coat=0.0)
 else:
@@ -199,7 +201,7 @@ for k in range(NG):
     holes = teeth[k] >= 16
     g = gear_mesh(f"gear{k}", teeth[k], rad[k], holes)
     if k == 0:
-        m = gold.copy(); m.name = "drive"
+        m = plastic("drive", (1.0, 0.70, 0.12), rough=0.2, coat=1.0)   # gold metal mirrored the backdrop (lilac / pink)
     elif k == NG - 1:
         m = chrome.copy() if PAL != "chrome" else gold.copy(); m.name = "goal"
     elif PAL == "chrome":

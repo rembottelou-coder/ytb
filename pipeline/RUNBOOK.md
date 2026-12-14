@@ -51,13 +51,13 @@ notes, the key TURNS a quarter turn, the shackle springs open, chord + sparkle; 
 turn. Built hanging at `Z0 = 3.6` because the floor hid the key; aqua / lime / bubblegum backdrops dropped (gold looked
 green, clear acrylic vanished on pink). Lesson 13/12: keyframe moving objects on EVERY frame (or CONSTANT) — sparse LINEAR
 keys made the parked keys drift into view and overlap -> black z-fighting blades; scan frames for black pixels before posting)
-**new 14/12:** `c_gears.py` (clockwork gear train on a navy / dark / wood board: a gold crank gear is already turning, empty
+**new 14/12:** `c_gears.py` (clockwork gear train on a navy / teal / dark board: a gold crank gear is already turning, empty
 gold pegs with faint target outlines climb in a zig-zag to a big still goal gear with a rainbow face; 6–9 candy gears
 (`PAL=rainbow|candy|chrome`) fly in from the sides, spin down and SNAP onto their pegs EXACTLY in mesh (tooth phase solved
 per gear: `theta_from()`), clack + thock + rising pluck + flash each, faster and faster; clockwork ticks on every tooth of
 the crank (louder as the chain grows); the last gear meshes with both its neighbour and the goal -> the goal spins, its
 rainbow face lights up wedge by wedge, ding + chord + sparkle, gears flash bottom -> top. 4 shots: full front, 3/4 close-up
-on the middle of the chain, low angle, full front for the finale. White board rejected (blown-out glare, pastel gears);
+on the middle of the chain, low angle, full front for the finale. White board (blown out, pastel gears) and wood board (zebra stripes + glare) rejected, the gold-metal crank mirrored the backdrop (now gold plastic);
 the board is oversized so its edges stay out of the front shots)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
