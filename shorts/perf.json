@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "note": "views = Studio Shorts list; stayed = % 'Ont continué de regarder' (vs swiped) in video analytics",
  "shorts": {
   "s29": {
@@ -209,11 +209,11 @@
   },
   "s54": {
    "concept": "fit",
-   "views": 36780
+   "views": 36782
   },
   "s53": {
    "concept": "ring",
-   "views": 1778
+   "views": 1779
   },
   "s52": {
    "concept": "pendulum",
@@ -241,7 +241,7 @@
   },
   "s58": {
    "concept": "nest",
-   "views": 19202
+   "views": 19205
   },
   "s63": {
    "concept": "tetris",
@@ -253,15 +253,15 @@
   },
   "s61": {
    "concept": "xylo",
-   "views": 42412
+   "views": 42414
   },
   "s66": {
    "concept": "fit",
-   "views": 2848
+   "views": 2849
   },
   "s65": {
    "concept": "slice",
-   "views": 10612
+   "views": 10619
   },
   "s64": {
    "concept": "stack",
@@ -269,63 +269,63 @@
   },
   "s69": {
    "concept": "tetris",
-   "views": 15140
+   "views": 15109
   },
   "s68": {
    "concept": "pinart",
-   "views": 1685
+   "views": 1686
   },
   "s67": {
    "concept": "holewall",
-   "views": 2487
+   "views": 2489
   },
   "s72": {
    "concept": "fit",
-   "views": 68037
+   "views": 67962
   },
   "s71": {
    "concept": "magnet",
-   "views": 16993
+   "views": 16997
   },
   "s70": {
    "concept": "sort",
-   "views": 971
+   "views": 973
   },
   "s75": {
    "concept": "tetris",
-   "views": 6691
+   "views": 6959
   },
   "s74": {
    "concept": "spiral",
-   "views": 1026
+   "views": 1035
   },
   "s73": {
    "concept": "stack",
-   "views": 1916
+   "views": 1937
   },
   "s78": {
    "concept": "fit",
-   "views": 2520
+   "views": 2746
   },
   "s77": {
    "concept": "lock",
-   "views": 1276
+   "views": 1325
   },
   "s76": {
    "concept": "holewall",
-   "views": 1231
+   "views": 1242
   },
   "s81": {
    "concept": "tetris",
-   "views": 8672
+   "views": 12968
   },
   "s80": {
    "concept": "gears",
-   "views": 1331
+   "views": 1447
   },
   "s79": {
    "concept": "pinart",
-   "views": 1667
+   "views": 1953
   }
  }
 }
