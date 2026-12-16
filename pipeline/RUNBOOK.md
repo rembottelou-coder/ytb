@@ -59,6 +59,15 @@ the crank (louder as the chain grows); the last gear meshes with both its neighb
 rainbow face lights up wedge by wedge, ding + chord + sparkle, gears flash bottom -> top. 4 shots: full front, 3/4 close-up
 on the middle of the chain, low angle, full front for the finale. White board (blown out, pastel gears) and wood board (zebra stripes + glare) rejected, the gold-metal crank mirrored the backdrop (now gold plastic);
 the board is oversized so its edges stay out of the front shots)
+**new 16/12:** `c_press.py` (hydraulic press on a conveyor: glossy candy balls sit in white moulds with a shaped cavity
+(circle, square, triangle, star, heart); the belt brings them one by one under a steel press that slams down and SQUASHES
+each ball until it fills its mould EXACTLY, flush with the top — the flat shape has the ball's volume (cavity depth =
+ball volume / shape area); done with 2 shape keys per ball (squashed bulge -> prism of the cavity, radial mapping of a
+120-segment UV sphere, so the star / triangle / square corners land on vertices); thock + squish + crunch on contact,
+clack + rising pluck when flush, flash on reveal, faster and faster, heart finale with chord + sparkle; `PAL=rainbow|candy|neon`,
+`BG=`; 4 shots: 3/4 wide, low side view (the bulge between plate and mould), high view (filled shapes), wide finale.
+Lessons 16/12: cavity outlines must be counter-clockwise or the boolean cutter is inside-out (the heart cavity vanished);
+yellow backdrops (sunny / lime) and a yellow band on top of the plate turned the chrome yellow -> steel plate, band on its side)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
@@ -67,9 +76,9 @@ fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 
 `c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
 wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
 `TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
-the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12): jelly cubes
-squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon, candy
-under a hydraulic press, combination lock dial, coin pusher, colour-sorting conveyor, origami fold.
+the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12, hydraulic press done 16/12): jelly cubes
+squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon,
+combination lock dial, coin pusher, colour-sorting conveyor, origami fold.
 
 ## User feedback (keep applying every day)
 - 08/12: "pour les vidéos à venir, diversifie, là ça devient très redondant, on poste tout le temps pareil. Ce qui marche
