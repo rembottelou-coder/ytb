@@ -68,6 +68,13 @@ clack + rising pluck when flush, flash on reveal, faster and faster, heart final
 `BG=`; 4 shots: 3/4 wide, low side view (the bulge between plate and mould), high view (filled shapes), wide finale.
 Lessons 16/12: cavity outlines must be counter-clockwise or the boolean cutter is inside-out (the heart cavity vanished);
 yellow backdrops (sunny / lime) and a yellow band on top of the plate turned the chrome yellow -> steel plate, band on its side)
+**new 17/12:** `c_stacker.py` (giant rainbow ring-stacking toy: glossy donuts (`SHAPE=donut`) or flat discs (`disc`) drop
+onto a gold pole on a white base, biggest first; each lands tilted and WOBBLES like an Euler disk — tilt decays, precession
+accelerates, one `click` per half turn rising in pitch — then slams flat: thock + rising pluck + bloop + flash; faster and
+faster; the tiniest ring ends EXACTLY flush with the pole top (ding), a gold cap ball drops on (pop), chord + sparkle, glow
+bottom -> top. `N=7..9`, `PAL=rainbow|sunset|ocean`, `BG=violet|electric|coral|bubblegum`; 4 shots: wide 3/4, low close-up
+on the wobble, top-down down the pole (concentric circles), front finale. Lesson 17/12: the base top at z = 0 coincided
+with the backdrop floor and rendered BLACK -> base raised (`BASE`), everything stands on it)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
@@ -76,7 +83,7 @@ fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 
 `c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
 wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
 `TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
-the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12, hydraulic press done 16/12): jelly cubes
+the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12, hydraulic press done 16/12, ring stacker done 17/12): jelly cubes
 squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon,
 combination lock dial, coin pusher, colour-sorting conveyor, origami fold.
 

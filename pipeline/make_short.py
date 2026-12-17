@@ -34,6 +34,9 @@ Force with CONCEPT=, POV=, SLOT=winner|explore; DRYRUN=1 only prints the choice.
   press   hydraulic press on a conveyor: candy balls in white moulds (circle, square, triangle, star, heart) are squashed
           until they fill their mould EXACTLY, flush with the top (volume kept), thock + squish + clack + rising note,
           faster and faster, heart finale with chord, MULTI-ANGLE  [16/12]
+  stacker giant rainbow ring-stacking toy: donuts / discs drop onto a gold pole biggest first, each one WOBBLES like an
+          Euler disk (accelerating clicks) then slams flat (thock + note + flash); the tiniest ring ends flush with the
+          pole top, a gold cap pops on, chord + glow, MULTI-ANGLE (wide, wobble close-up, top-down, wide)  [17/12]
 08/12 (user: "très redondant… innove, nouvelles couleurs / matières pour la boule qui tombe, du jamais vu"):
   - 1 Short out of 3 (idx % 3 == 0) is a winner (fit / tetris…) in a NEW SKIN (material / colours, SKIN_OPTIONS, least
     used first, never the same as that concept's previous Short); force with SKIN=
@@ -100,11 +103,12 @@ HOOKS = {
     "lock": ["Only ONE key opens it", "Which key fits?", "Will it open?"],
     "gears": ["Will the last gear fit?", "Will the big gear turn?", "Wait for the last gear"],
     "press": ["Will it fill the mould PERFECTLY?", "Perfect fit every time?", "Wait for the heart..."],
+    "stacker": ["Wait for the tiniest one", "Will the last ring fit?", "Watch it wobble..."],
 }
 ALL = ["fit", "soft", "nest", "dice", "shapes", "domino", "cloth", "galton", "pendulum", "sort", "xylo", "boxfill", "funnel", "tetris", "ring",
-       "stack", "slice", "holewall", "pinart", "magnet", "spiral", "lock", "gears", "press"]
+       "stack", "slice", "holewall", "pinart", "magnet", "spiral", "lock", "gears", "press", "stacker"]
 WEIGHTS = {"fit": 1, "soft": 1, "nest": 1.2, "dice": 1.2, "shapes": 1.1, "domino": 1.1, "cloth": 1, "galton": 1, "pendulum": 1.2, "sort": 1.2, "xylo": 1.2, "boxfill": 1.4, "funnel": 1.4, "tetris": 1.4, "ring": 1.6,
-           "stack": 1.6, "slice": 1.6, "holewall": 1.8, "pinart": 1.8, "magnet": 1.8, "spiral": 1.8, "lock": 1.8, "gears": 1.8, "press": 1.8}
+           "stack": 1.6, "slice": 1.6, "holewall": 1.8, "pinart": 1.8, "magnet": 1.8, "spiral": 1.8, "lock": 1.8, "gears": 1.8, "press": 1.8, "stacker": 1.8}
 # 08/12: skins = new materials / colours for the winners (the look changes every time, the recipe that works stays)
 SKIN_OPTIONS = {"fit": ["marble", "gold", "rainbow", "watermelon", "orange", "holo", "wood"],
                 "tetris": ["ombre", "wood", "metal", "neon", "candy"],
@@ -432,6 +436,15 @@ else:
                             "Squished into a PERFECT heart 💗😮‍💨 #satisfying #shorts"])
         desc = (f"A hydraulic press squashes {meta['n']} glossy candy balls one by one into white moulds ({shapes}) — "
                 "each ball spreads until it fills its mould EXACTLY, flush with the top. 3D animation with ASMR squish sound.\n\n")
+    elif concept == "stacker":
+        what = {"donut": "rings", "disc": "discs"}[meta["shape"]]
+        pal = {"rainbow": "rainbow", "sunset": "sunset", "ocean": "ocean"}[meta["pal"]]
+        title = rng.choice([f"{meta['n']} {pal} {what}, ONE perfect tower 🌈😮‍💨 #satisfying #shorts",
+                            f"Wait for the wobble to stop… 🌀😳 #satisfying #asmr #shorts",
+                            f"Giant {pal} ring stacker… sound ON 🔊🌈 #satisfying #asmr #shorts"])
+        desc = (f"{meta['n']} glossy {pal} {what} drop onto a gold pole one by one, biggest first — each one wobbles like an "
+                "Euler disk, faster and faster, until it slams flat with the next note. The tiniest one ends EXACTLY flush "
+                "with the top of the pole. 3D animation with ASMR sound.\n\n")
     elif concept == "ring":
         title = rng.choice([f"Escape {meta['rings']} rings… every bounce is a note 🎶 #satisfying #asmr #shorts",
                             f"{meta['bounces']} bounces to freedom 😳🎵 #satisfying #shorts",
@@ -466,6 +479,7 @@ TITLE_HOOKS = {
     "lock": ["Only ONE key opens it 🔑😳 #satisfying #shorts", "Wait for the click… 🔐😮‍💨 #satisfying #asmr #shorts"],
     "gears": ["One gear missing… ⚙️😳 #satisfying #shorts", "Wait for the big gear to turn ⚙️😮‍💨 #satisfying #asmr #shorts"],
     "press": ["The press made a PERFECT heart 💗🤯 #satisfying #shorts", "Every shape fits EXACTLY 😮‍💨🍬 #satisfying #asmr #shorts"],
+    "stacker": ["The tiniest ring fits EXACTLY 🤏🌈 #satisfying #shorts", "Why is the wobble so satisfying? 🌀😮‍💨 #satisfying #asmr #shorts"],
 }
 # 08/12: a new skin IS the hook (title names the new material / look): keep the skin title
 new_look = bool(skin) and skin != SKIN_DEFAULT.get(concept) and concept in ("fit", "tetris")
