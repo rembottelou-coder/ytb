@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "note": "views = Studio Shorts list; stayed = % 'Ont continué de regarder' (vs swiped) in video analytics",
  "shorts": {
   "s29": {
@@ -229,15 +229,15 @@
   },
   "s55": {
    "concept": "xylo",
-   "views": 1090
+   "views": 1097
   },
   "s60": {
    "concept": "fit",
-   "views": 1264
+   "views": 1265
   },
   "s59": {
    "concept": "pendulum",
-   "views": 2022
+   "views": 2024
   },
   "s58": {
    "concept": "nest",
@@ -245,99 +245,111 @@
   },
   "s63": {
    "concept": "tetris",
-   "views": 11350
+   "views": 11351
   },
   "s62": {
    "concept": "cloth",
-   "views": 2148
+   "views": 2150
   },
   "s61": {
    "concept": "xylo",
-   "views": 42416
+   "views": 42418
   },
   "s66": {
    "concept": "fit",
-   "views": 2849
+   "views": 2855
   },
   "s65": {
    "concept": "slice",
-   "views": 10624
+   "views": 10626
   },
   "s64": {
    "concept": "stack",
-   "views": 5257
+   "views": 5261
   },
   "s69": {
    "concept": "tetris",
-   "views": 15169
+   "views": 15184
   },
   "s68": {
    "concept": "pinart",
-   "views": 1688
+   "views": 1693
   },
   "s67": {
    "concept": "holewall",
-   "views": 2492
+   "views": 2497
   },
   "s72": {
    "concept": "fit",
-   "views": 67969
+   "views": 67979
   },
   "s71": {
    "concept": "magnet",
-   "views": 16995
+   "views": 17008
   },
   "s70": {
    "concept": "sort",
-   "views": 973
+   "views": 976
   },
   "s75": {
    "concept": "tetris",
-   "views": 7120
+   "views": 7129
   },
   "s74": {
    "concept": "spiral",
-   "views": 1039
+   "views": 1055
   },
   "s73": {
    "concept": "stack",
-   "views": 1958
+   "views": 1968
   },
   "s78": {
    "concept": "fit",
-   "views": 2912
+   "views": 2963
   },
   "s77": {
    "concept": "lock",
-   "views": 1376
+   "views": 1406
   },
   "s76": {
    "concept": "holewall",
-   "views": 1268
+   "views": 1293
   },
   "s81": {
    "concept": "tetris",
-   "views": 14115
+   "views": 14179
   },
   "s80": {
    "concept": "gears",
-   "views": 1612
+   "views": 1737
   },
   "s79": {
    "concept": "pinart",
-   "views": 2062
+   "views": 2146
   },
   "s84": {
    "concept": "fit",
-   "views": 1438
+   "views": 1685
   },
   "s83": {
    "concept": "press",
-   "views": 1312
+   "views": 1956
   },
   "s82": {
    "concept": "stack",
-   "views": 982
+   "views": 1059
+  },
+  "s87": {
+   "concept": "tetris",
+   "views": 1628
+  },
+  "s86": {
+   "concept": "stacker",
+   "views": 26541
+  },
+  "s85": {
+   "concept": "lock",
+   "views": 10697
   }
  }
 }
