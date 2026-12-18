@@ -75,6 +75,13 @@ faster; the tiniest ring ends EXACTLY flush with the pole top (ding), a gold cap
 bottom -> top. `N=7..9`, `PAL=rainbow|sunset|ocean`, `BG=violet|electric|coral|bubblegum`; 4 shots: wide 3/4, low close-up
 on the wobble, top-down down the pole (concentric circles), front finale. Lesson 17/12: the base top at z = 0 coincided
 with the backdrop floor and rendered BLACK -> base raised (`BASE`), everything stands on it)
+**new 18/12:** `c_cube.py` (3D TETRIS, built on the tetris "zero gaps" recipe: the 8 free tetracubes (I O T L S + the 3
+twisted ones) in glossy candy colours pop in above a CLEAR gold-edged 4x4x4 cube, tumble a quarter / half turn into their
+orientation and drop straight in, faster and faster (stagger 15 -> 8 frames), thock + rising pluck + flash per landing;
+the tiling is random but always drop-valid (filled in z,y,x order, each piece contiguous per column, resting on filled
+cells, nothing above it). A gold-rimmed glass lid drops on flush (clink), layers glow bottom -> top with rising notes,
+chord + sparkle. `PAL=rainbow|gradient|sunset`, `SIZE=`, `NZ=`, `BG=violet|coral|bubblegum` (electric / aqua dropped: blue
+pieces melted into the backdrop); 4 shots: 3/4 from above, low close-up through the glass, top-down, 3/4 other side)
 (helpers in `common.py` incl. `stained_wood()`, sounds in `sfx.py` incl. `crunch` / `bloop`,
 composited by `compose_generic.py` with SFX synced to `events.json`). Quick preview of any scene:
 `STEP=30 python3 pipeline/c_dice.py /tmp/x 1 0.2 4` renders every 30th frame at low quality (`FSTART=`/`FEND=` for one frame;
@@ -83,7 +90,7 @@ fit: `SKIN=gold NOSKIP=1 python3 pipeline/scene.py <dir> 0 1 0.25 12 84 5 oak 9 
 `c_<name>.py` that day before rendering (at most one per day; ideas below), preview it with `STEP=`, fix what looks
 wrong (camera hidden by objects, invisible materials, glare), register it in make_short.py (`ALL`, `WEIGHTS`, `HOOKS`,
 `TITLE_HOOKS`, title/desc block) and the Concepts list here. If it can't be made to look good in time, skip it and use
-the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12, hydraulic press done 16/12, ring stacker done 17/12): jelly cubes
+the normal pick — never post something broken. Ideas never done yet (pin-art board done 10/12, magnetic balls done 11/12, spiral marble run done 12/12, lock & key done 13/12, gears clockwork done 14/12, hydraulic press done 16/12, ring stacker done 17/12, 3D tetris cube done 18/12): jelly cubes
 squeezed through a grid (softbody), beads pouring into a heart-shaped mould, ball bouncing in a rotating hexagon,
 combination lock dial, coin pusher, colour-sorting conveyor, origami fold.
 
